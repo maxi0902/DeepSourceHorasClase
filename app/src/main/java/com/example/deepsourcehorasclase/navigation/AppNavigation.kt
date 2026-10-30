@@ -9,12 +9,13 @@ import com.example.deepsourcehorasclase.ui.screen.HoyScreen
 import com.example.deepsourcehorasclase.ui.screen.LoginScreen
 import com.example.deepsourcehorasclase.ui.screen.PerfilScreen
 import com.example.deepsourcehorasclase.ui.screen.RegistroHorasScreen
+import com.example.deepsourcehorasclase.ui.viewmodel.AjustesViewModel
 import com.example.deepsourcehorasclase.ui.viewmodel.HorasViewModel
 import com.example.deepsourcehorasclase.ui.viewmodel.PerfilViewModel
 
 //Este es el bloque de la navegación entre pantallas
 @Composable
-fun AppNavigation() {
+fun AppNavigation(ajustesViewModel: AjustesViewModel) {
     val navController = rememberNavController()
 
     //Este es el bloque de los ViewModel compartidos
@@ -36,7 +37,7 @@ fun AppNavigation() {
             RegistroHorasScreen(navController, horasViewModel)
         }
         composable("perfil") {
-            PerfilScreen(navController, perfilViewModel)
+            PerfilScreen(navController, perfilViewModel, ajustesViewModel)
         }
     }
 }

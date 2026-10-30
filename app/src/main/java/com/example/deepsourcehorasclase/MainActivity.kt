@@ -7,9 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.deepsourcehorasclase.navigation.AppNavigation
 import com.example.deepsourcehorasclase.ui.theme.DeepSourceHorasTheme
+import com.example.deepsourcehorasclase.ui.viewmodel.AjustesViewModel
 
 //Este es el bloque que abre la app
 class MainActivity : ComponentActivity() {
@@ -17,11 +21,15 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            DeepSourceHorasTheme {
+            //Este es el bloque que lee el modo oscuro guardado
+            val ajustesViewModel: AjustesViewModel = viewModel()
+            val modoOscuro by ajustesViewModel.modoOscuro.collectAsState()
+
+            DeepSourceHorasTheme(darkTheme = modoOscuro) {
 
                 Surface(modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background) {
-                    AppNavigation()
+                    AppNavigation(ajustesViewModel)
                 }
             }
         }
