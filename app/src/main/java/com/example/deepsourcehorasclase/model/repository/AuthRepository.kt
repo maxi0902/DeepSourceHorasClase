@@ -1,5 +1,6 @@
-package com.example.deepsourcehorasclase.model
+package com.example.deepsourcehorasclase.model.repository
 
+import com.example.deepsourcehorasclase.model.LoginResult
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers

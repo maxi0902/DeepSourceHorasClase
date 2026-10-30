@@ -1,4 +1,4 @@
-package com.example.deepsourcehorasclase.ui.viewmodel
+package com.example.deepsourcehorasclase.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel

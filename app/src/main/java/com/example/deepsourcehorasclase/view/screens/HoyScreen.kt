@@ -1,4 +1,4 @@
-package com.example.deepsourcehorasclase.ui.screen
+package com.example.deepsourcehorasclase.view.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,8 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.deepsourcehorasclase.model.fechaDeHoy
 import com.example.deepsourcehorasclase.model.formatearHoras
-import com.example.deepsourcehorasclase.ui.components.BarraInferior
-import com.example.deepsourcehorasclase.ui.viewmodel.HorasViewModel
+import com.example.deepsourcehorasclase.view.components.BarraInferior
+import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 
 //Este es el bloque de la pantalla Hoy
 @OptIn(ExperimentalMaterial3Api::class)

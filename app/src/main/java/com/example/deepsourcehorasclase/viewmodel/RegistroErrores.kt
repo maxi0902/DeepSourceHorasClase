@@ -1,4 +1,4 @@
-package com.example.deepsourcehorasclase.model
+package com.example.deepsourcehorasclase.viewmodel
 
 //Este es el bloque del modelo de errores del formulario
 data class RegistroErrores(

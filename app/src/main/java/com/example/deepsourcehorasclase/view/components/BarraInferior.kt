@@ -1,4 +1,4 @@
-package com.example.deepsourcehorasclase.ui.components
+package com.example.deepsourcehorasclase.view.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home

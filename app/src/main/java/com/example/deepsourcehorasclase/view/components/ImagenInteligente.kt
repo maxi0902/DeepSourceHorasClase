@@ -1,4 +1,4 @@
-package com.example.deepsourcehorasclase.ui.components
+package com.example.deepsourcehorasclase.view.components
 
 import android.net.Uri
 import androidx.compose.foundation.background

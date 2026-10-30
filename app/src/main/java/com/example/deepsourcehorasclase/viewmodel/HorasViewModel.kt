@@ -1,10 +1,8 @@
-package com.example.deepsourcehorasclase.ui.viewmodel
+package com.example.deepsourcehorasclase.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.deepsourcehorasclase.model.RegistroErrores
-import com.example.deepsourcehorasclase.model.RegistroUiState
 import com.example.deepsourcehorasclase.model.fechaDeHoy
 import com.example.deepsourcehorasclase.model.formatearHoras
 import com.example.deepsourcehorasclase.model.local.AppDatabase

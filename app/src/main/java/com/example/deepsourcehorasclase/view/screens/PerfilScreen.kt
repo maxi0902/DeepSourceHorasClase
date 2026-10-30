@@ -1,4 +1,4 @@
-package com.example.deepsourcehorasclase.ui.screen
+package com.example.deepsourcehorasclase.view.screens
 
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -31,10 +31,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.deepsourcehorasclase.ui.components.BarraInferior
-import com.example.deepsourcehorasclase.ui.components.ImagenInteligente
-import com.example.deepsourcehorasclase.ui.viewmodel.AjustesViewModel
-import com.example.deepsourcehorasclase.ui.viewmodel.PerfilViewModel
+import com.example.deepsourcehorasclase.view.components.BarraInferior
+import com.example.deepsourcehorasclase.view.components.ImagenInteligente
+import com.example.deepsourcehorasclase.viewmodel.AjustesViewModel
+import com.example.deepsourcehorasclase.viewmodel.PerfilViewModel
 import kotlinx.coroutines.launch
 
 //Este es el bloque de la pantalla Perfil

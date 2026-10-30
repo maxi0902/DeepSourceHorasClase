@@ -1,4 +1,4 @@
-package com.example.deepsourcehorasclase.ui.screen
+package com.example.deepsourcehorasclase.view.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,8 +28,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.deepsourcehorasclase.R
-import com.example.deepsourcehorasclase.ui.theme.DeepSourceHorasTheme
-import com.example.deepsourcehorasclase.ui.viewmodel.LoginViewModel
+import com.example.deepsourcehorasclase.view.theme.DeepSourceHorasTheme
+import com.example.deepsourcehorasclase.viewmodel.LoginViewModel
 
 //Este es el bloque que conecta la pantalla con el ViewModel
 @Composable

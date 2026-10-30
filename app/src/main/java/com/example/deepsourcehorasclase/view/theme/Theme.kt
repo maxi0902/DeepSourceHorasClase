@@ -1,4 +1,4 @@
-package com.example.deepsourcehorasclase.ui.theme
+package com.example.deepsourcehorasclase.view.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

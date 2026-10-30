@@ -1,4 +1,4 @@
-package com.example.deepsourcehorasclase.model
+package com.example.deepsourcehorasclase.viewmodel
 
 //Este es el bloque del modelo del formulario
 data class RegistroUiState(

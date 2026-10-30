@@ -1,17 +1,17 @@
-package com.example.deepsourcehorasclase.navigation
+package com.example.deepsourcehorasclase.view.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.deepsourcehorasclase.ui.screen.HoyScreen
-import com.example.deepsourcehorasclase.ui.screen.LoginScreen
-import com.example.deepsourcehorasclase.ui.screen.PerfilScreen
-import com.example.deepsourcehorasclase.ui.screen.RegistroHorasScreen
-import com.example.deepsourcehorasclase.ui.viewmodel.AjustesViewModel
-import com.example.deepsourcehorasclase.ui.viewmodel.HorasViewModel
-import com.example.deepsourcehorasclase.ui.viewmodel.PerfilViewModel
+import com.example.deepsourcehorasclase.view.screens.HoyScreen
+import com.example.deepsourcehorasclase.view.screens.LoginScreen
+import com.example.deepsourcehorasclase.view.screens.PerfilScreen
+import com.example.deepsourcehorasclase.view.screens.RegistroHorasScreen
+import com.example.deepsourcehorasclase.viewmodel.AjustesViewModel
+import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
+import com.example.deepsourcehorasclase.viewmodel.PerfilViewModel
 
 //Este es el bloque de la navegación entre pantallas
 @Composable

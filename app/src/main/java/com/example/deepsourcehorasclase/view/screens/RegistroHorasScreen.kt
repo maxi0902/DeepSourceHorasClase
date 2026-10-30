@@ -1,7 +1,5 @@
-package com.example.deepsourcehorasclase.ui.screen
+package com.example.deepsourcehorasclase.view.screens
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,11 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -29,8 +24,10 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.deepsourcehorasclase.model.formatearHoras
 import com.example.deepsourcehorasclase.model.proyectosDePrueba
-import com.example.deepsourcehorasclase.ui.components.BotonRegistrar
-import com.example.deepsourcehorasclase.ui.viewmodel.HorasViewModel
+import com.example.deepsourcehorasclase.view.components.BotonOpcion
+import com.example.deepsourcehorasclase.view.components.BotonRegistrar
+import com.example.deepsourcehorasclase.view.components.CampoTexto
+import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 
 //Este es el bloque de la pantalla Registrar horas
 @OptIn(ExperimentalMaterial3Api::class)
@@ -174,56 +171,5 @@ fun RegistroHorasScreen(
                 onClick = { viewModel.guardarRegistro() }
             )
         }
-    }
-}
-
-//Este es el bloque del campo de texto con su error
-@Composable
-fun CampoTexto(
-    valor: String,
-    error: String?,
-    label: String,
-    onChange: (String) -> Unit,
-    modifier: Modifier = Modifier.fillMaxWidth()
-) {
-    OutlinedTextField(
-        value = valor,
-        onValueChange = onChange,
-        label = { Text(label) },
-        isError = error != null,
-        supportingText = {
-            error?.let {
-                Text(it, color = MaterialTheme.colorScheme.error)
-            }
-        },
-        singleLine = true,
-        modifier = modifier
-    )
-}
-
-//Este es el bloque del botón para elegir una opción
-@Composable
-fun BotonOpcion(
-    texto: String,
-    elegido: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    //Este es el bloque de los colores animados del botón
-    val colorFondo by animateColorAsState(
-        targetValue = if (elegido) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background,
-        animationSpec = tween(durationMillis = 500), label = ""
-    )
-    val colorTexto by animateColorAsState(
-        targetValue = if (elegido) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
-        animationSpec = tween(durationMillis = 500), label = ""
-    )
-
-    Button(
-        onClick = onClick,
-        colors = ButtonDefaults.buttonColors(containerColor = colorFondo, contentColor = colorTexto),
-        modifier = modifier
-    ) {
-        Text(texto)
     }
 }

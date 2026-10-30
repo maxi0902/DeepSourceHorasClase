@@ -11,9 +11,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.deepsourcehorasclase.navigation.AppNavigation
-import com.example.deepsourcehorasclase.ui.theme.DeepSourceHorasTheme
-import com.example.deepsourcehorasclase.ui.viewmodel.AjustesViewModel
+import com.example.deepsourcehorasclase.view.navigation.AppNavigation
+import com.example.deepsourcehorasclase.view.theme.DeepSourceHorasTheme
+import com.example.deepsourcehorasclase.viewmodel.AjustesViewModel
 
 //Este es el bloque que abre la app
 class MainActivity : ComponentActivity() {
