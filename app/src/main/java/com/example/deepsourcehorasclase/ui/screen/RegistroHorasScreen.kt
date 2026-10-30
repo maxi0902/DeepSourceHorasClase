@@ -19,13 +19,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.deepsourcehorasclase.model.formatearHoras
 import com.example.deepsourcehorasclase.model.proyectosDePrueba
+import com.example.deepsourcehorasclase.ui.components.BotonRegistrar
 import com.example.deepsourcehorasclase.ui.viewmodel.HorasViewModel
 
 //Este es el bloque de la pantalla Registrar horas
@@ -40,6 +44,21 @@ fun RegistroHorasScreen(
     //Este es el bloque del texto del botón en tiempo real
     val total = viewModel.calcularMinutos(estado)
     val textoBoton = if (total > 0) "Registrar ${formatearHoras(total)}" else "Registrar"
+
+    //Este es el bloque que dice si el formulario está listo
+    val formularioListo by remember {
+        derivedStateOf {
+            estado.proyecto.isNotBlank() && estado.tarea.isNotBlank() && viewModel.calcularMinutos(estado) > 0
+        }
+    }
+
+    //Este es el bloque que vuelve a Hoy cuando el registro se guardó
+    LaunchedEffect(estado.guardado) {
+        if (estado.guardado) {
+            viewModel.limpiarGuardado()
+            navController.popBackStack()
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -148,17 +167,12 @@ fun RegistroHorasScreen(
             }
 
             //Este es el bloque del botón Registrar
-            Button(
-                onClick = {
-                    if (viewModel.validarFormulario()) {
-                        viewModel.guardarRegistro()
-                        navController.popBackStack()
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(textoBoton)
-            }
+            BotonRegistrar(
+                texto = textoBoton,
+                listo = formularioListo,
+                guardando = estado.guardando,
+                onClick = { viewModel.guardarRegistro() }
+            )
         }
     }
 }

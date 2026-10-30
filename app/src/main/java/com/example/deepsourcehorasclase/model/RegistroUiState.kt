@@ -8,5 +8,7 @@ data class RegistroUiState(
     val minutos: String = "",
     val tipoHora: String = "Regular",
     val descripcion: String = "",
+    val guardando: Boolean = false,
+    val guardado: Boolean = false,
     val errores: RegistroErrores = RegistroErrores()
 )
