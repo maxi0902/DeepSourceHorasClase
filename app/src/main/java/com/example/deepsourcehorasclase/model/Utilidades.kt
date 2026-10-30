@@ -4,16 +4,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-//Este es el bloque de un registro guardado
-data class RegistroHoras(
-    val fecha: String,
-    val proyecto: String,
-    val tarea: String,
-    val minutos: Int,
-    val tipoHora: String,
-    val descripcion: String
-)
-
 //Este es el bloque que convierte los minutos al formato "2h 30m"
 fun formatearHoras(minutos: Int): String {
     val horas = minutos / 60

@@ -3,47 +3,38 @@ package com.example.deepsourcehorasclase.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.deepsourcehorasclase.data.RegistrosDataStore
 import com.example.deepsourcehorasclase.model.RegistroErrores
-import com.example.deepsourcehorasclase.model.RegistroHoras
 import com.example.deepsourcehorasclase.model.RegistroUiState
 import com.example.deepsourcehorasclase.model.fechaDeHoy
 import com.example.deepsourcehorasclase.model.formatearHoras
+import com.example.deepsourcehorasclase.model.local.AppDatabase
+import com.example.deepsourcehorasclase.model.local.entity.RegistroEntity
+import com.example.deepsourcehorasclase.model.repository.RegistroRepository
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 //Este es el bloque del ViewModel compartido por Hoy y Registrar horas
 class HorasViewModel(application: Application) : AndroidViewModel(application) {
 
-    //Este es el bloque del DataStore de los registros
-    private val registrosDataStore = RegistrosDataStore(application)
+    //Este es el bloque del repositorio que guarda los registros en Room
+    private val repository = RegistroRepository(AppDatabase.get(application).registroDao())
 
     //Este es el bloque del estado del formulario
     private val _estado = MutableStateFlow(RegistroUiState())
     val estado: StateFlow<RegistroUiState> = _estado
 
-    //Este es el bloque de los registros guardados
-    private val _registros = MutableStateFlow<List<RegistroHoras>>(emptyList())
-    val registros: StateFlow<List<RegistroHoras>> = _registros
+    //Este es el bloque de los registros guardados en Room
+    val registros = repository.registros.stateIn(
+        viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList()
+    )
 
     //Este es el bloque del mensaje del Snackbar
     private val _mensaje = MutableStateFlow("")
     val mensaje: StateFlow<String> = _mensaje
-
-    //Este es el bloque que carga los registros al abrir la app
-    init {
-        cargarRegistros()
-    }
-
-    //Este es el bloque que lee los registros guardados en el teléfono
-    fun cargarRegistros() {
-        viewModelScope.launch {
-            _registros.value = registrosDataStore.obtenerRegistros().first()
-        }
-    }
 
     //Este es el bloque que actualiza el proyecto y borra la tarea
     fun onProyectoChange(valor: String) {
@@ -140,7 +131,7 @@ class HorasViewModel(application: Application) : AndroidViewModel(application) {
     fun guardarRegistro() {
         val estadoActual = _estado.value
         val total = calcularMinutos(estadoActual)
-        val nuevo = RegistroHoras(
+        val nuevo = RegistroEntity(
             fecha = fechaDeHoy(),
             proyecto = estadoActual.proyecto,
             tarea = estadoActual.tarea,
@@ -148,16 +139,21 @@ class HorasViewModel(application: Application) : AndroidViewModel(application) {
             tipoHora = estadoActual.tipoHora,
             descripcion = estadoActual.descripcion
         )
-        _registros.value = _registros.value + nuevo
 
-        //Este es el bloque que guarda los registros en el teléfono
-        val registrosActuales = _registros.value
+        //Este es el bloque que guarda el registro en Room
         viewModelScope.launch {
-            registrosDataStore.guardarRegistros(registrosActuales)
+            repository.agregar(nuevo)
         }
 
         _mensaje.value = "Registraste ${formatearHoras(total)} en ${estadoActual.proyecto}"
         _estado.value = RegistroUiState()
+    }
+
+    //Este es el bloque que borra un registro de Room
+    fun eliminarRegistro(registro: RegistroEntity) {
+        viewModelScope.launch {
+            repository.eliminar(registro)
+        }
     }
 
     //Este es el bloque que limpia el formulario
