@@ -29,7 +29,7 @@ class PerfilViewModel(application: Application) : AndroidViewModel(application) 
     fun crearUriParaCamara(): Uri {
         val context = getApplication<Application>()
         val archivo = File(context.cacheDir, "foto_${System.currentTimeMillis()}.jpg")
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", archivo)
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.provider", archivo)
         uriCamara = uri
         return uri
     }

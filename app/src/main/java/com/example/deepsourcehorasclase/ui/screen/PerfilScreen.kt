@@ -1,6 +1,8 @@
 package com.example.deepsourcehorasclase.ui.screen
 
+import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -15,12 +17,16 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -29,6 +35,7 @@ import com.example.deepsourcehorasclase.ui.components.BarraInferior
 import com.example.deepsourcehorasclase.ui.components.ImagenInteligente
 import com.example.deepsourcehorasclase.ui.viewmodel.AjustesViewModel
 import com.example.deepsourcehorasclase.ui.viewmodel.PerfilViewModel
+import kotlinx.coroutines.launch
 
 //Este es el bloque de la pantalla Perfil
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,9 +48,11 @@ fun PerfilScreen(
     val foto by viewModel.foto.collectAsState()
     val mostrarMensaje by viewModel.mostrarMensaje.collectAsState()
     val modoOscuro by ajustesViewModel.modoOscuro.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
 
-    //Este es el bloque que abre la galería
-    val lanzadorGaleria = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+    //Este es el bloque que abre la galería con el Photo Picker
+    val lanzadorGaleria = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         viewModel.onFotoElegida(uri)
     }
 
@@ -52,9 +61,21 @@ fun PerfilScreen(
         viewModel.onFotoTomada(exito)
     }
 
+    //Este es el bloque que pide el permiso de la cámara
+    val lanzadorPermiso = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
+        if (concedido) {
+            lanzadorCamara.launch(viewModel.crearUriParaCamara())
+        } else {
+            scope.launch {
+                snackbarHostState.showSnackbar("Sin cámara, elige una foto de la galería")
+            }
+        }
+    }
+
     Scaffold(
         topBar = { TopAppBar(title = { Text("Perfil") }) },
-        bottomBar = { BarraInferior(navController, "perfil") }
+        bottomBar = { BarraInferior(navController, "perfil") },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { innerPadding ->
 
         Column(
@@ -72,10 +93,12 @@ fun PerfilScreen(
 
             //Este es el bloque de los botones de galería y cámara
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Button(onClick = { lanzadorGaleria.launch("image/*") }) {
+                Button(onClick = {
+                    lanzadorGaleria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }) {
                     Text("Galería")
                 }
-                Button(onClick = { lanzadorCamara.launch(viewModel.crearUriParaCamara()) }) {
+                Button(onClick = { lanzadorPermiso.launch(Manifest.permission.CAMERA) }) {
                     Text("Cámara")
                 }
             }
