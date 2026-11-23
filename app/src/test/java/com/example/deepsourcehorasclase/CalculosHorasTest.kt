@@ -12,6 +12,8 @@ import com.example.deepsourcehorasclase.model.lunesDeLaSemana
 import com.example.deepsourcehorasclase.model.millisDesdeFecha
 import com.example.deepsourcehorasclase.model.minutosPorDia
 import com.example.deepsourcehorasclase.model.minutosPorProyecto
+import com.example.deepsourcehorasclase.model.minutosPorTarea
+import com.example.deepsourcehorasclase.model.textoEstadoTarea
 import com.example.deepsourcehorasclase.model.nombreTarea
 import com.example.deepsourcehorasclase.model.proyectoDe
 import com.example.deepsourcehorasclase.model.registrosDelDia
@@ -139,5 +141,17 @@ class CalculosHorasTest : StringSpec({
 
     "fechas y millis ida y vuelta" {
         fechaDesdeMillis(millisDesdeFecha("2026-11-23")) shouldBe "2026-11-23"
+    }
+
+    "texto del estado de la tarea" {
+        textoEstadoTarea("TODO") shouldBe "Abierta"
+        textoEstadoTarea("DOING") shouldBe "En curso"
+        textoEstadoTarea("DONE") shouldBe "Completada"
+        textoEstadoTarea("BACKLOG") shouldBe "Backlog"
+    }
+
+    "minutosPorTarea suma por tarea" {
+        val registros = listOf(r(60).copy(tareaId = 7), r(30).copy(tareaId = 8), r(15).copy(tareaId = 7))
+        minutosPorTarea(registros) shouldBe mapOf(7 to 75, 8 to 30)
     }
 })
