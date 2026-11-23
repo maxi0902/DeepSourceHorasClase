@@ -20,9 +20,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    //Este es el bloque de la firma del APK: la llave está en la carpeta firma (en una app real no se sube a GitHub)
+    signingConfigs {
+        create("release") {
+            storeFile = file("../firma/deepsource-horas.jks")
+            storePassword = "DeepSource2026"
+            keyAlias = "deepsource"
+            keyPassword = "DeepSource2026"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
