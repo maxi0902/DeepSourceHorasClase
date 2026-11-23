@@ -1,10 +1,19 @@
 package com.example.deepsourcehorasclase.view.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.deepsourcehorasclase.view.screens.EnConstruccionScreen
 import com.example.deepsourcehorasclase.view.screens.HoyScreen
 import com.example.deepsourcehorasclase.view.screens.LoginScreen
 import com.example.deepsourcehorasclase.view.screens.PerfilScreen
@@ -12,6 +21,7 @@ import com.example.deepsourcehorasclase.view.screens.RegistroHorasScreen
 import com.example.deepsourcehorasclase.viewmodel.AjustesViewModel
 import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 import com.example.deepsourcehorasclase.viewmodel.PerfilViewModel
+import com.example.deepsourcehorasclase.viewmodel.SesionViewModel
 
 //Este es el bloque de la navegación entre pantallas
 @Composable
@@ -19,25 +29,50 @@ fun AppNavigation(ajustesViewModel: AjustesViewModel) {
     val navController = rememberNavController()
 
     //Este es el bloque de los ViewModel compartidos
+    val sesionViewModel: SesionViewModel = viewModel()
     val horasViewModel: HorasViewModel = viewModel()
     val perfilViewModel: PerfilViewModel = viewModel()
+
+    val usuario by sesionViewModel.usuario.collectAsState()
+    val cargando by sesionViewModel.cargando.collectAsState()
+
+    //Este es el bloque del loader mientras se lee la sesión guardada
+    if (cargando) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
+        return
+    }
+
+    //Este es el bloque que elige la primera pantalla: Hoy si ya hay sesión, si no Login
+    val inicio = remember { if (usuario != null) "hoy" else "login" }
+    val esLider = usuario?.perfil == "LEADER"
 
     //Este es el bloque de las rutas
     NavHost(
         navController = navController,
-        startDestination = "login"
+        startDestination = inicio
     ) {
         composable("login") {
             LoginScreen(navController)
         }
         composable("hoy") {
-            HoyScreen(navController, horasViewModel)
+            usuario?.let { HoyScreen(navController, horasViewModel, it) }
         }
         composable("registro") {
             RegistroHorasScreen(navController, horasViewModel)
         }
+        composable("proyectos") {
+            EnConstruccionScreen(navController, "Proyectos", "proyectos", esLider)
+        }
+        composable("semana") {
+            EnConstruccionScreen(navController, "Semana", "semana", esLider)
+        }
+        composable("equipo") {
+            EnConstruccionScreen(navController, "Equipo", "equipo", esLider)
+        }
         composable("perfil") {
-            PerfilScreen(navController, perfilViewModel, ajustesViewModel)
+            PerfilScreen(navController, perfilViewModel, ajustesViewModel, sesionViewModel)
         }
     }
 }

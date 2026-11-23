@@ -21,6 +21,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -35,6 +36,7 @@ import com.example.deepsourcehorasclase.view.components.BarraInferior
 import com.example.deepsourcehorasclase.view.components.ImagenInteligente
 import com.example.deepsourcehorasclase.viewmodel.AjustesViewModel
 import com.example.deepsourcehorasclase.viewmodel.PerfilViewModel
+import com.example.deepsourcehorasclase.viewmodel.SesionViewModel
 import kotlinx.coroutines.launch
 
 //Este es el bloque de la pantalla Perfil
@@ -43,8 +45,10 @@ import kotlinx.coroutines.launch
 fun PerfilScreen(
     navController: NavController,
     viewModel: PerfilViewModel,
-    ajustesViewModel: AjustesViewModel
+    ajustesViewModel: AjustesViewModel,
+    sesionViewModel: SesionViewModel
 ) {
+    val usuario by sesionViewModel.usuario.collectAsState()
     val foto by viewModel.foto.collectAsState()
     val mostrarMensaje by viewModel.mostrarMensaje.collectAsState()
     val modoOscuro by ajustesViewModel.modoOscuro.collectAsState()
@@ -74,7 +78,7 @@ fun PerfilScreen(
 
     Scaffold(
         topBar = { TopAppBar(title = { Text("Perfil") }) },
-        bottomBar = { BarraInferior(navController, "perfil") },
+        bottomBar = { BarraInferior(navController, "perfil", usuario?.perfil == "LEADER") },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { innerPadding ->
 
@@ -88,6 +92,15 @@ fun PerfilScreen(
         ) {
             //Este es el bloque de la foto de perfil
             ImagenInteligente(foto = foto)
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            //Este es el bloque de los datos de quien inició sesión
+            usuario?.let {
+                Text(text = it.nombre, style = MaterialTheme.typography.titleLarge)
+                Text(text = it.correo, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "${it.cargo} · ${it.perfil}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -126,6 +139,18 @@ fun PerfilScreen(
                     color = MaterialTheme.colorScheme.primary,
                     style = MaterialTheme.typography.bodyLarge
                 )
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            //Este es el bloque del botón Cerrar sesión: borra la sesión y vuelve al Login
+            TextButton(onClick = {
+                sesionViewModel.cerrarSesion()
+                navController.navigate("login") {
+                    popUpTo(0)
+                }
+            }) {
+                Text("Cerrar sesión", color = MaterialTheme.colorScheme.error)
             }
         }
     }
