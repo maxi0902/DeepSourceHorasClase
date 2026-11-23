@@ -13,6 +13,8 @@ import com.example.deepsourcehorasclase.model.millisDesdeFecha
 import com.example.deepsourcehorasclase.model.minutosPorDia
 import com.example.deepsourcehorasclase.model.minutosPorProyecto
 import com.example.deepsourcehorasclase.model.minutosPorTarea
+import com.example.deepsourcehorasclase.model.horasCortas
+import com.example.deepsourcehorasclase.model.rangoSemana
 import com.example.deepsourcehorasclase.model.textoEstadoTarea
 import com.example.deepsourcehorasclase.model.nombreTarea
 import com.example.deepsourcehorasclase.model.proyectoDe
@@ -148,6 +150,17 @@ class CalculosHorasTest : StringSpec({
         textoEstadoTarea("DOING") shouldBe "En curso"
         textoEstadoTarea("DONE") shouldBe "Completada"
         textoEstadoTarea("BACKLOG") shouldBe "Backlog"
+    }
+
+    "rango de la semana en texto" {
+        rangoSemana("2026-11-23") shouldBe "23 nov – 29 nov"
+        rangoSemana("2026-11-30") shouldBe "30 nov – 6 dic"
+    }
+
+    "horas cortas para el gráfico" {
+        horasCortas(510) shouldBe "8:30"
+        horasCortas(65) shouldBe "1:05"
+        horasCortas(0) shouldBe "–"
     }
 
     "minutosPorTarea suma por tarea" {
