@@ -14,6 +14,7 @@ import com.example.deepsourcehorasclase.model.minutosPorDia
 import com.example.deepsourcehorasclase.model.minutosPorProyecto
 import com.example.deepsourcehorasclase.model.minutosPorTarea
 import com.example.deepsourcehorasclase.model.horasCortas
+import com.example.deepsourcehorasclase.model.iniciales
 import com.example.deepsourcehorasclase.model.rangoSemana
 import com.example.deepsourcehorasclase.model.textoEstadoTarea
 import com.example.deepsourcehorasclase.model.nombreTarea
@@ -161,6 +162,11 @@ class CalculosHorasTest : StringSpec({
         horasCortas(510) shouldBe "8:30"
         horasCortas(65) shouldBe "1:05"
         horasCortas(0) shouldBe "–"
+    }
+
+    "iniciales del nombre" {
+        iniciales("Luis Gómez") shouldBe "LG"
+        iniciales("Ana") shouldBe "A"
     }
 
     "minutosPorTarea suma por tarea" {
