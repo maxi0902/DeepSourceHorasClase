@@ -10,6 +10,7 @@ import com.example.deepsourcehorasclase.model.esperadoDeLaSemana
 import com.example.deepsourcehorasclase.model.fechaDesdeMillis
 import com.example.deepsourcehorasclase.model.filtrarProyectos
 import com.example.deepsourcehorasclase.model.hayErrores
+import com.example.deepsourcehorasclase.model.haySemanaSiguiente
 import com.example.deepsourcehorasclase.model.lunesDeLaSemana
 import com.example.deepsourcehorasclase.model.millisDesdeFecha
 import com.example.deepsourcehorasclase.model.minutosPorDia
@@ -172,6 +173,12 @@ class CalculosHorasTest : StringSpec({
         val lineas = csvDeLaSemana(listOf(r(90)), mapOf(1 to afc), mapOf(2 to daily)).lines()
         lineas[0] shouldBe "﻿Fecha;Proyecto;Tarea;Tipo;Minutos;Horas"
         lineas[1] shouldBe "2026-11-23;Portal Cliente AFC;Daily;Regular;90;1h 30m"
+    }
+
+    "solo hay semana siguiente si es anterior a la actual" {
+        haySemanaSiguiente("2026-11-16", "2026-11-26") shouldBe true
+        haySemanaSiguiente("2026-11-23", "2026-11-26") shouldBe false
+        haySemanaSiguiente("2026-11-30", "2026-11-26") shouldBe false
     }
 
     "iniciales del nombre" {

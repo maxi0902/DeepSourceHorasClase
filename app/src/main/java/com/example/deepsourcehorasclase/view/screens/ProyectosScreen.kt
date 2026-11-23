@@ -109,7 +109,7 @@ fun ProyectosScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { navController.navigate("detalle/${proyecto.id}") }
+                                .clickable { navController.navigate("detalle/${proyecto.id}") { launchSingleTop = true } }
                                 .padding(vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {

@@ -95,8 +95,8 @@ class HorasViewModel(application: Application) : AndroidViewModel(application) {
         cargarListas(registro.usuarioId)
     }
 
-    //Este es el bloque que carga los proyectos y las tareas abiertas de la persona
-    private fun cargarListas(usuarioId: Int) {
+    //Este es el bloque que carga los proyectos y las tareas abiertas de la persona (también lo usa Reintentar)
+    fun cargarListas(usuarioId: Int) {
         viewModelScope.launch {
             try {
                 val proyectos = proyectoRepository.delUsuario(usuarioId).filter { it.estado != "COMPLETADO" }
@@ -215,7 +215,12 @@ class HorasViewModel(application: Application) : AndroidViewModel(application) {
                     _estado.value = RegistroUiState(guardado = true)
                 }
             } catch (e: Exception) {
-                _mensaje.value = "No se pudo conectar con el servidor"
+                //Este es el bloque del error: si se borraba desde Corregir, el aviso sale en el formulario
+                if (_estado.value.registroId == id) {
+                    _estado.update { it.copy(errorServidor = "No se pudo conectar con el servidor") }
+                } else {
+                    _mensaje.value = "No se pudo conectar con el servidor"
+                }
             }
         }
     }

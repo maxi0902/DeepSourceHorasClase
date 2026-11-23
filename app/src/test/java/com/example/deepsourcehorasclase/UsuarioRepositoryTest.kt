@@ -30,6 +30,16 @@ class UsuarioRepositoryTest : StringSpec({
         }
     }
 
+    "login quita los espacios y las mayúsculas del correo" {
+        val api = mockk<ApiUsuarios>()
+        coEvery { api.login(LoginRequest("luis.gomez@deepsource.cl", "horas123")) } returns luis
+
+        runTest {
+            val resultado = UsuarioRepository(api).login(" Luis.Gomez@deepsource.cl ", "horas123")
+            (resultado as LoginResult.Success).usuario.nombre shouldBe "Luis Gómez"
+        }
+    }
+
     "clave incorrecta devuelve el mensaje de credenciales" {
         val api = mockk<ApiUsuarios>()
         coEvery { api.login(any()) } throws HttpException(Response.error<Usuario>(401, "".toResponseBody()))

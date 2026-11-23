@@ -10,10 +10,10 @@ import retrofit2.HttpException
 //Este es el bloque del repositorio de usuarios: habla con ms-usuarios
 open class UsuarioRepository(private val api: ApiUsuarios = RetrofitInstance.usuarios) {
 
-    //Este es el bloque del login: 401 es clave mala y cualquier otro error es falta de conexión
+    //Este es el bloque del login: limpia el correo, 401 es clave mala y cualquier otro error es falta de conexión
     open suspend fun login(correo: String, clave: String): LoginResult {
         return try {
-            LoginResult.Success(api.login(LoginRequest(correo, clave)))
+            LoginResult.Success(api.login(LoginRequest(correo.trim().lowercase(), clave)))
         } catch (e: HttpException) {
             LoginResult.Error("Correo o contraseña incorrectos")
         } catch (e: Exception) {

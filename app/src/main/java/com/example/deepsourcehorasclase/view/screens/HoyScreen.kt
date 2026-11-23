@@ -170,7 +170,7 @@ fun HoyScreen(
                                 tarea = nombreTarea(hoy.tareas, registro.tareaId),
                                 onClick = {
                                     viewModel.editarRegistro(registro)
-                                    navController.navigate("registro")
+                                    navController.navigate("registro") { launchSingleTop = true }
                                 },
                                 onBorrar = { viewModel.eliminarRegistro(registro.id ?: 0, usuario.id) }
                             )
@@ -183,7 +183,7 @@ fun HoyScreen(
             Button(
                 onClick = {
                     viewModel.nuevoRegistro(usuario.id)
-                    navController.navigate("registro")
+                    navController.navigate("registro") { launchSingleTop = true }
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
