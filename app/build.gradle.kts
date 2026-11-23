@@ -12,10 +12,10 @@ android {
 
     defaultConfig {
         applicationId = "com.example.deepsourcehorasclase"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -58,4 +58,19 @@ dependencies {
     implementation("androidx.room:room-runtime:2.8.4")
     implementation("androidx.room:room-ktx:2.8.4")
     ksp("androidx.room:room-compiler:2.8.4")
+
+    //Este es el bloque de Retrofit para consumir los microservicios y la API de feriados (guía 14)
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+
+    //Este es el bloque de las pruebas unitarias con Kotest y MockK (guía 15)
+    testImplementation("io.kotest:kotest-runner-junit5:6.2.5")
+    testImplementation("io.kotest:kotest-assertions-core:6.2.5")
+    testImplementation("io.mockk:mockk:1.14.9")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+}
+
+//Este es el bloque que hace que las pruebas corran con JUnit 5 (guía 15)
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
 }

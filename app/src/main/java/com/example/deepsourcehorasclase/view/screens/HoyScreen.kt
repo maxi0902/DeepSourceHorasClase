@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.deepsourcehorasclase.model.Usuario
 import com.example.deepsourcehorasclase.model.fechaDeHoy
 import com.example.deepsourcehorasclase.model.formatearHoras
 import com.example.deepsourcehorasclase.view.components.BarraInferior
@@ -39,7 +40,8 @@ import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 @Composable
 fun HoyScreen(
     navController: NavController,
-    viewModel: HorasViewModel
+    viewModel: HorasViewModel,
+    usuario: Usuario
 ) {
     val registros by viewModel.registros.collectAsState()
     val mensaje by viewModel.mensaje.collectAsState()
@@ -70,7 +72,7 @@ fun HoyScreen(
 
     Scaffold(
         topBar = { TopAppBar(title = { Text("Hoy") }) },
-        bottomBar = { BarraInferior(navController, "hoy") },
+        bottomBar = { BarraInferior(navController, "hoy", usuario.perfil == "LEADER") },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { innerPadding ->
 

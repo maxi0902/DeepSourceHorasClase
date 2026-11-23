@@ -5,6 +5,9 @@
     <!-- Este es el bloque del permiso de la cámara -->
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <!-- Este es el bloque del permiso de internet para los microservicios y la API de feriados -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -17,6 +20,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
         android:theme="@style/Theme.DeepSourceHorasClase">
         <activity
             android:name=".MainActivity"
