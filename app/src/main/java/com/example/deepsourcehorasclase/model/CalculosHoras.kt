@@ -171,6 +171,19 @@ fun filtrarProyectos(proyectos: List<Proyecto>, busqueda: String, estado: String
             it.cliente.contains(busqueda.trim(), ignoreCase = true))
     }
 
+//Este es el bloque del CSV de la semana: separado por ";" y con BOM para que Excel lea bien las tildes
+fun csvDeLaSemana(registros: List<Registro>, proyectos: Map<Int, Proyecto>, tareas: Map<Int, Tarea>): String {
+    val lineas = mutableListOf("﻿Fecha;Proyecto;Tarea;Tipo;Minutos;Horas")
+    for (registro in registros) {
+        lineas.add(
+            "${registro.fecha};${proyectoDe(proyectos, registro.proyectoId).nombre};" +
+                "${nombreTarea(tareas, registro.tareaId)};${textoTipoHora(registro.tipoHora)};" +
+                "${registro.minutos};${formatearHoras(registro.minutos)}"
+        )
+    }
+    return lineas.joinToString("\n")
+}
+
 //Este es el bloque de las iniciales de una persona, por ejemplo "LG" para Luis Gómez
 fun iniciales(nombre: String): String =
     nombre.split(" ").filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }
