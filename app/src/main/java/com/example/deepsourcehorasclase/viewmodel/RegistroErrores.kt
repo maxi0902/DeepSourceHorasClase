@@ -6,5 +6,6 @@ data class RegistroErrores(
     val tarea: String? = null,
     val horas: String? = null,
     val minutos: String? = null,
-    val duracion: String? = null
+    val duracion: String? = null,
+    val fecha: String? = null
 )
