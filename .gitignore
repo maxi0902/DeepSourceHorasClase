@@ -18,3 +18,4 @@ local.properties
 # Este es el bloque de los microservicios
 backend/**/target/
 backend/**/*.db
+app/release/
