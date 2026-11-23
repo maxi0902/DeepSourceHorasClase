@@ -60,7 +60,7 @@ fun AppNavigation(ajustesViewModel: AjustesViewModel) {
             usuario?.let { HoyScreen(navController, horasViewModel, it) }
         }
         composable("registro") {
-            RegistroHorasScreen(navController, horasViewModel)
+            usuario?.let { RegistroHorasScreen(navController, horasViewModel, it) }
         }
         composable("proyectos") {
             EnConstruccionScreen(navController, "Proyectos", "proyectos", esLider)

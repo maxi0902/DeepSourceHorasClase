@@ -5,15 +5,11 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.deepsourcehorasclase.model.local.dao.FeriadoDao
-import com.example.deepsourcehorasclase.model.local.dao.RegistroDao
 import com.example.deepsourcehorasclase.model.local.entity.FeriadoEntity
-import com.example.deepsourcehorasclase.model.local.entity.RegistroEntity
 
-//Este es el bloque de la base de datos de la app
-@Database(entities = [RegistroEntity::class, FeriadoEntity::class], version = 2, exportSchema = false)
+//Este es el bloque de la base de datos local: guarda la copia de los feriados
+@Database(entities = [FeriadoEntity::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
-
-    abstract fun registroDao(): RegistroDao
 
     abstract fun feriadoDao(): FeriadoDao
 
