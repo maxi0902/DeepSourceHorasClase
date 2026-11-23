@@ -1,0 +1,201 @@
+/* Este es el bloque de los colores de la app */
+:root {
+    --acento: #5B48C2;
+    --fondo: #FBF8FF;
+    --tarjeta: #FFFFFF;
+    --texto: #1C1A22;
+    --texto2: #4A4558;
+    --borde: #DDD8EA;
+    --error: #B3264A;
+}
+
+/* Este es el bloque de la página */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+h1, h2, h3 {
+    margin: 0 0 8px;
+}
+
+.ayuda {
+    margin: 0 0 12px;
+    color: var(--texto2);
+    font-size: 14px;
+}
+
+/* Este es el bloque del encabezado */
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.marca {
+    margin: 0;
+    color: var(--acento);
+    font-weight: bold;
+}
+
+/* Este es el bloque de los botones */
+.boton {
+    background: var(--acento);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.boton-chico {
+    background: transparent;
+    color: var(--acento);
+    border: 1px solid var(--acento);
+    border-radius: 16px;
+    padding: 4px 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.boton-peligro {
+    color: var(--error);
+    border-color: var(--error);
+}
+
+/* Este es el bloque del aviso */
+.aviso {
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: #FDECEF;
+    color: var(--error);
+}
+
+.aviso.ok {
+    background: #ECE8FB;
+    color: var(--acento);
+}
+
+.oculto {
+    display: none;
+}
+
+/* Este es el bloque de las dos columnas */
+.contenido {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.tarjeta {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+/* Este es el bloque de los formularios */
+form label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--texto2);
+}
+
+form input, form select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 6px 8px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+form .casilla input {
+    display: inline;
+    width: auto;
+}
+
+/* Este es el bloque de cada proyecto */
+.proyecto {
+    border-left: 6px solid var(--acento);
+}
+
+.proyecto-cabecera {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.urgente {
+    color: var(--error);
+    font-weight: bold;
+}
+
+.fila {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+}
+
+.fila select, .fila input {
+    padding: 4px 6px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+}
+
+.integrantes label {
+    margin-right: 12px;
+    font-size: 14px;
+}
+
+/* Este es el bloque de las tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.horas-tablas {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.horas td:nth-child(4) {
+    white-space: nowrap;
+}
+
+/* Este es el bloque para pantallas chicas */
+@media (max-width: 800px) {
+    .contenido, .horas-tablas {
+        grid-template-columns: 1fr;
+    }
+}
