@@ -22,10 +22,12 @@ import com.example.deepsourcehorasclase.view.screens.ProyectosScreen
 import com.example.deepsourcehorasclase.view.screens.LoginScreen
 import com.example.deepsourcehorasclase.view.screens.PerfilScreen
 import com.example.deepsourcehorasclase.view.screens.RegistroHorasScreen
+import com.example.deepsourcehorasclase.view.screens.SemanaScreen
 import com.example.deepsourcehorasclase.viewmodel.AjustesViewModel
 import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 import com.example.deepsourcehorasclase.viewmodel.PerfilViewModel
 import com.example.deepsourcehorasclase.viewmodel.ProyectosViewModel
+import com.example.deepsourcehorasclase.viewmodel.SemanaViewModel
 import com.example.deepsourcehorasclase.viewmodel.SesionViewModel
 
 //Este es el bloque de la navegación entre pantallas
@@ -38,6 +40,7 @@ fun AppNavigation(ajustesViewModel: AjustesViewModel) {
     val horasViewModel: HorasViewModel = viewModel()
     val perfilViewModel: PerfilViewModel = viewModel()
     val proyectosViewModel: ProyectosViewModel = viewModel()
+    val semanaViewModel: SemanaViewModel = viewModel()
 
     val usuario by sesionViewModel.usuario.collectAsState()
     val cargando by sesionViewModel.cargando.collectAsState()
@@ -79,7 +82,7 @@ fun AppNavigation(ajustesViewModel: AjustesViewModel) {
             usuario?.let { DetalleProyectoScreen(navController, proyectosViewModel, horasViewModel, it, proyectoId) }
         }
         composable("semana") {
-            EnConstruccionScreen(navController, "Semana", "semana", esLider)
+            usuario?.let { SemanaScreen(navController, semanaViewModel, it) }
         }
         composable("equipo") {
             EnConstruccionScreen(navController, "Equipo", "equipo", esLider)

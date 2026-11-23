@@ -178,6 +178,21 @@ fun textoFaltan(nombres: List<String>): String = when (nombres.size) {
     else -> "Faltan ${nombres.dropLast(1).joinToString(", ")} y ${nombres.last()}."
 }
 
+//Este es el bloque del rango de la semana en texto, por ejemplo "23 nov – 29 nov"
+fun rangoSemana(lunes: String): String {
+    val meses = listOf("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+    val inicio = LocalDate.parse(lunes)
+    val fin = inicio.plusDays(6)
+    return "${inicio.dayOfMonth} ${meses[inicio.monthValue - 1]} – ${fin.dayOfMonth} ${meses[fin.monthValue - 1]}"
+}
+
+//Este es el bloque de las horas cortas del gráfico, por ejemplo "8:30" (o "–" si no hay horas)
+fun horasCortas(minutos: Int): String {
+    if (minutos == 0) return "–"
+    val resto = minutos % 60
+    return "${minutos / 60}:${if (resto < 10) "0$resto" else "$resto"}"
+}
+
 //Este es el bloque que convierte los milisegundos del calendario en una fecha "2026-11-23"
 fun fechaDesdeMillis(millis: Long): String =
     Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().toString()
