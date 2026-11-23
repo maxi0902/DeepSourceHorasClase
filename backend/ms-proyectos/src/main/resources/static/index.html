@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSource · Plataforma de proyectos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Este es el bloque del encabezado con el botón Actualizar -->
+    <header class="encabezado">
+        <div>
+            <p class="marca">DeepSource</p>
+            <h1>Plataforma de proyectos</h1>
+            <p class="ayuda">Aquí el líder crea los proyectos y las tareas. Los trabajadores las ven y las toman desde la app.</p>
+        </div>
+        <button class="boton" onclick="cargarTodo()">Actualizar</button>
+    </header>
+
+    <!-- Este es el bloque del aviso para errores y confirmaciones -->
+    <div id="aviso" class="aviso oculto"></div>
+
+    <main class="contenido">
+
+        <!-- Este es el bloque de los formularios -->
+        <section class="columna-formularios">
+
+            <!-- Este es el bloque del formulario Nuevo proyecto -->
+            <form class="tarjeta" onsubmit="crearProyecto(event)">
+                <h2>Nuevo proyecto</h2>
+                <label>Nombre <input id="proyectoNombre" required></label>
+                <label>Cliente <input id="proyectoCliente" required></label>
+                <label>Líder <select id="proyectoLider"></select></label>
+                <label>Fecha de entrega <input id="proyectoFecha" type="date"></label>
+                <label>Estado
+                    <select id="proyectoEstado">
+                        <option value="EN_CURSO">En curso</option>
+                        <option value="RETRASADO">Retrasado</option>
+                        <option value="COMPLETADO">Completado</option>
+                    </select>
+                </label>
+                <label>Avance (%) <input id="proyectoAvance" type="number" min="0" max="100" value="0"></label>
+                <label>Color <input id="proyectoColor" type="color" value="#5B48C2"></label>
+                <label class="casilla"><input id="proyectoUrgente" type="checkbox"> Tiene un ticket urgente</label>
+                <button class="boton" type="submit">Crear proyecto</button>
+            </form>
+
+            <!-- Este es el bloque del formulario Nueva tarea -->
+            <form class="tarjeta" onsubmit="crearTarea(event)">
+                <h2>Nueva tarea</h2>
+                <label>Proyecto <select id="tareaProyecto"></select></label>
+                <label>Nombre <input id="tareaNombre" required></label>
+                <label>Estado inicial
+                    <select id="tareaEstado">
+                        <option value="TODO">Abierta</option>
+                        <option value="BACKLOG">Backlog</option>
+                    </select>
+                </label>
+                <label class="casilla"><input id="tareaUrgente" type="checkbox"> Urgente</label>
+                <button class="boton" type="submit">Crear tarea</button>
+            </form>
+        </section>
+
+        <!-- Este es el bloque de la lista de proyectos -->
+        <section class="columna-proyectos">
+            <h2>Proyectos</h2>
+            <div id="listaProyectos"></div>
+        </section>
+    </main>
+
+    <!-- Este es el bloque de las horas que registran los trabajadores desde la app -->
+    <section class="tarjeta horas">
+        <h2>Horas registradas</h2>
+        <p class="ayuda">Las últimas 20 horas que entraron desde la app y el total de cada proyecto.</p>
+        <div class="horas-tablas">
+            <table>
+                <thead>
+                    <tr><th>Quién</th><th>Proyecto</th><th>Tarea</th><th>Día</th><th>Tipo</th><th>Tiempo</th></tr>
+                </thead>
+                <tbody id="ultimasHoras"></tbody>
+            </table>
+            <table>
+                <thead>
+                    <tr><th>Proyecto</th><th>Total</th></tr>
+                </thead>
+                <tbody id="totalesProyecto"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
