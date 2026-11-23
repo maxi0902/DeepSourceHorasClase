@@ -98,6 +98,23 @@ fun minutosPorProyecto(registros: List<Registro>): Map<Int, Int> {
     return totales
 }
 
+//Este es el bloque que suma los minutos de cada tarea
+fun minutosPorTarea(registros: List<Registro>): Map<Int, Int> {
+    val totales = mutableMapOf<Int, Int>()
+    for (registro in registros) {
+        totales[registro.tareaId] = (totales[registro.tareaId] ?: 0) + registro.minutos
+    }
+    return totales
+}
+
+//Este es el bloque que convierte el código del estado de una tarea en texto
+fun textoEstadoTarea(codigo: String): String = when (codigo) {
+    "TODO" -> "Abierta"
+    "DOING" -> "En curso"
+    "DONE" -> "Completada"
+    else -> "Backlog"
+}
+
 //Este es el bloque que entrega el lunes de la semana de una fecha
 fun lunesDeLaSemana(fecha: String): String {
     val dia = LocalDate.parse(fecha)

@@ -10,17 +10,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.deepsourcehorasclase.view.screens.DetalleProyectoScreen
 import com.example.deepsourcehorasclase.view.screens.EnConstruccionScreen
 import com.example.deepsourcehorasclase.view.screens.HoyScreen
+import com.example.deepsourcehorasclase.view.screens.ProyectosScreen
 import com.example.deepsourcehorasclase.view.screens.LoginScreen
 import com.example.deepsourcehorasclase.view.screens.PerfilScreen
 import com.example.deepsourcehorasclase.view.screens.RegistroHorasScreen
 import com.example.deepsourcehorasclase.viewmodel.AjustesViewModel
 import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 import com.example.deepsourcehorasclase.viewmodel.PerfilViewModel
+import com.example.deepsourcehorasclase.viewmodel.ProyectosViewModel
 import com.example.deepsourcehorasclase.viewmodel.SesionViewModel
 
 //Este es el bloque de la navegación entre pantallas
@@ -32,6 +37,7 @@ fun AppNavigation(ajustesViewModel: AjustesViewModel) {
     val sesionViewModel: SesionViewModel = viewModel()
     val horasViewModel: HorasViewModel = viewModel()
     val perfilViewModel: PerfilViewModel = viewModel()
+    val proyectosViewModel: ProyectosViewModel = viewModel()
 
     val usuario by sesionViewModel.usuario.collectAsState()
     val cargando by sesionViewModel.cargando.collectAsState()
@@ -63,7 +69,14 @@ fun AppNavigation(ajustesViewModel: AjustesViewModel) {
             usuario?.let { RegistroHorasScreen(navController, horasViewModel, it) }
         }
         composable("proyectos") {
-            EnConstruccionScreen(navController, "Proyectos", "proyectos", esLider)
+            usuario?.let { ProyectosScreen(navController, proyectosViewModel, it) }
+        }
+        composable(
+            route = "detalle/{proyectoId}",
+            arguments = listOf(navArgument("proyectoId") { type = NavType.IntType })
+        ) { entrada ->
+            val proyectoId = entrada.arguments?.getInt("proyectoId") ?: 0
+            usuario?.let { DetalleProyectoScreen(navController, proyectosViewModel, horasViewModel, it, proyectoId) }
         }
         composable("semana") {
             EnConstruccionScreen(navController, "Semana", "semana", esLider)
