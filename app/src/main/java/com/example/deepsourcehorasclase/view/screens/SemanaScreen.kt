@@ -39,6 +39,7 @@ import androidx.navigation.NavController
 import com.example.deepsourcehorasclase.model.Usuario
 import com.example.deepsourcehorasclase.model.fechaDeHoy
 import com.example.deepsourcehorasclase.model.formatearHoras
+import com.example.deepsourcehorasclase.model.haySemanaSiguiente
 import com.example.deepsourcehorasclase.model.nombreTarea
 import com.example.deepsourcehorasclase.model.proyectoDe
 import com.example.deepsourcehorasclase.model.rangoSemana
@@ -113,7 +114,7 @@ fun SemanaScreen(
                 )
                 IconButton(
                     onClick = { viewModel.semanaSiguiente(usuario.id) },
-                    enabled = !estado.esSemanaActual
+                    enabled = haySemanaSiguiente(estado.lunes, hoy)
                 ) {
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Semana siguiente")
                 }

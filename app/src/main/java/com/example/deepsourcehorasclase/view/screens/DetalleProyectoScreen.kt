@@ -71,6 +71,16 @@ fun DetalleProyectoScreen(
         }
     }
 
+    //Este es el bloque que muestra "Registraste..." cuando se vuelve del formulario con el botón +
+    val mensajeHoras by horasViewModel.mensaje.collectAsState()
+    LaunchedEffect(mensajeHoras) {
+        if (mensajeHoras.isNotEmpty()) {
+            snackbarHostState.showSnackbar(mensajeHoras)
+            horasViewModel.limpiarMensaje()
+            viewModel.cargarDetalle(proyectoId, usuario.id)
+        }
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -148,7 +158,7 @@ fun DetalleProyectoScreen(
                             if (tarea.estado == "TODO" || tarea.estado == "DOING") {
                                 IconButton(onClick = {
                                     horasViewModel.nuevoRegistro(usuario.id, proyectoId, tarea.id)
-                                    navController.navigate("registro")
+                                    navController.navigate("registro") { launchSingleTop = true }
                                 }) {
                                     Icon(Icons.Default.Add, contentDescription = "Registrar horas en ${tarea.nombre}")
                                 }

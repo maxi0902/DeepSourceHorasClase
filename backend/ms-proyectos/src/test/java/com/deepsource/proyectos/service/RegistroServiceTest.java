@@ -52,6 +52,18 @@ class RegistroServiceTest {
         assertEquals(3, service.buscar(null, null, null).size());
     }
 
+    //Este es el bloque de la prueba de crear un registro
+    @Test
+    void guardarRegistroLoDevuelveConId() {
+        when(registroRepository.save(any(Registro.class))).thenAnswer(i -> {
+            Registro guardado = i.getArgument(0);
+            guardado.setId(10);
+            return guardado;
+        });
+
+        assertEquals(10, service.save(registro(null, "2026-11-23")).getId());
+    }
+
     //Este es el bloque de la prueba de actualizar un registro que no existe
     @Test
     void actualizarRegistroQueNoExisteDevuelveNull() {

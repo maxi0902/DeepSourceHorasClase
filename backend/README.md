@@ -56,6 +56,6 @@ curl -X PUT http://localhost:8082/api/v1/tareas/5/tomar/1
 
 En cada carpeta: `./mvnw test` (o `mvnw.cmd test` en Windows).
 - `ms-usuarios`: `UsuarioServiceTest` (3 pruebas).
-- `ms-proyectos`: `TareaServiceTest`, `ProyectoServiceTest` y `RegistroServiceTest` (10 pruebas).
+- `ms-proyectos`: `TareaServiceTest`, `ProyectoServiceTest` y `RegistroServiceTest` (11 pruebas).
 
 Usan JUnit 5 y Mockito: el repositorio se simula con `@Mock`, así que no hace falta la base de datos.

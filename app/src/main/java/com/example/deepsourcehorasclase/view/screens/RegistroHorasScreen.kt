@@ -51,6 +51,7 @@ import com.example.deepsourcehorasclase.model.textoTipoHora
 import com.example.deepsourcehorasclase.view.components.BotonOpcion
 import com.example.deepsourcehorasclase.view.components.BotonRegistrar
 import com.example.deepsourcehorasclase.view.components.CampoTexto
+import com.example.deepsourcehorasclase.view.components.MensajeError
 import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 import java.time.LocalDate
 
@@ -123,6 +124,12 @@ fun RegistroHorasScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 24.dp, vertical = 8.dp)
         ) {
+            //Este es el bloque sin conexión: si no llegaron los proyectos, se muestra Reintentar
+            if (estado.errorServidor != null && estado.proyectos.isEmpty()) {
+                MensajeError(estado.errorServidor ?: "") { viewModel.cargarListas(usuario.id) }
+                return@Column
+            }
+
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier

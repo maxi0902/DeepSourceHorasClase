@@ -7,6 +7,7 @@ import com.example.deepsourcehorasclase.model.csvDeLaSemana
 import com.example.deepsourcehorasclase.model.diasDeLaSemana
 import com.example.deepsourcehorasclase.model.esperadoDeLaSemana
 import com.example.deepsourcehorasclase.model.fechaDeHoy
+import com.example.deepsourcehorasclase.model.haySemanaSiguiente
 import com.example.deepsourcehorasclase.model.local.AppDatabase
 import com.example.deepsourcehorasclase.model.lunesDeLaSemana
 import com.example.deepsourcehorasclase.model.minutosPorDia
@@ -49,6 +50,9 @@ class SemanaViewModel(application: Application) : AndroidViewModel(application) 
                     if (dias.last().substring(0, 4) != dias.first().substring(0, 4))
                         feriadoRepository.feriadosDelAnio(dias.last().substring(0, 4).toInt()) else emptyList()
 
+                //Este es el bloque que descarta la respuesta si mientras tanto se pidió otra semana
+                if (_semana.value.lunes != lunes) return@launch
+
                 _semana.value = SemanaUiState(
                     cargando = false,
                     lunes = lunes,
@@ -76,7 +80,7 @@ class SemanaViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun semanaSiguiente(usuarioId: Int) {
-        if (_semana.value.esSemanaActual) return
+        if (!haySemanaSiguiente(_semana.value.lunes, fechaDeHoy())) return
         val lunes = LocalDate.parse(_semana.value.lunes).plusDays(7).toString()
         cargarSemana(usuarioId, lunes)
     }

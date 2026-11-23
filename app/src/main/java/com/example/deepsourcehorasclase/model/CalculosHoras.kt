@@ -195,6 +195,9 @@ fun textoFaltan(nombres: List<String>): String = when (nombres.size) {
     else -> "Faltan ${nombres.dropLast(1).joinToString(", ")} y ${nombres.last()}."
 }
 
+//Este es el bloque que dice si se puede avanzar a la semana siguiente (nunca más allá de la actual)
+fun haySemanaSiguiente(lunes: String, hoy: String): Boolean = lunes < lunesDeLaSemana(hoy)
+
 //Este es el bloque del rango de la semana en texto, por ejemplo "23 nov – 29 nov"
 fun rangoSemana(lunes: String): String {
     val meses = listOf("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")

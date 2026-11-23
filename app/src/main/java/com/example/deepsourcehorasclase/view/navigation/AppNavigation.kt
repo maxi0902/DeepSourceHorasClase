@@ -36,16 +36,18 @@ import com.example.deepsourcehorasclase.viewmodel.SesionViewModel
 fun AppNavigation(ajustesViewModel: AjustesViewModel) {
     val navController = rememberNavController()
 
-    //Este es el bloque de los ViewModel compartidos
+    //Este es el bloque de la sesión, compartida por toda la app
     val sesionViewModel: SesionViewModel = viewModel()
-    val horasViewModel: HorasViewModel = viewModel()
-    val perfilViewModel: PerfilViewModel = viewModel()
-    val proyectosViewModel: ProyectosViewModel = viewModel()
-    val semanaViewModel: SemanaViewModel = viewModel()
-    val equipoViewModel: EquipoViewModel = viewModel()
-
     val usuario by sesionViewModel.usuario.collectAsState()
     val cargando by sesionViewModel.cargando.collectAsState()
+
+    //Este es el bloque de los ViewModel compartidos: uno nuevo por cada usuario (key), así al cambiar de sesión no se ven los datos del anterior
+    val clave = "usuario-${usuario?.id ?: 0}"
+    val horasViewModel: HorasViewModel = viewModel(key = "horas-$clave")
+    val perfilViewModel: PerfilViewModel = viewModel(key = "perfil-$clave")
+    val proyectosViewModel: ProyectosViewModel = viewModel(key = "proyectos-$clave")
+    val semanaViewModel: SemanaViewModel = viewModel(key = "semana-$clave")
+    val equipoViewModel: EquipoViewModel = viewModel(key = "equipo-$clave")
 
     //Este es el bloque del loader mientras se lee la sesión guardada
     if (cargando) {
