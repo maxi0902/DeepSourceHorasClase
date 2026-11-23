@@ -2,6 +2,8 @@ package com.example.deepsourcehorasclase
 
 import com.example.deepsourcehorasclase.model.Proyecto
 import com.example.deepsourcehorasclase.model.Registro
+import com.example.deepsourcehorasclase.model.Tarea
+import com.example.deepsourcehorasclase.model.csvDeLaSemana
 import com.example.deepsourcehorasclase.model.calcularMinutos
 import com.example.deepsourcehorasclase.model.diasDeLaSemana
 import com.example.deepsourcehorasclase.model.esperadoDeLaSemana
@@ -162,6 +164,14 @@ class CalculosHorasTest : StringSpec({
         horasCortas(510) shouldBe "8:30"
         horasCortas(65) shouldBe "1:05"
         horasCortas(0) shouldBe "–"
+    }
+
+    "el CSV tiene cabecera y una fila por registro" {
+        val afc = Proyecto(1, "Portal Cliente AFC", "AFC", 2, 35, "EN_CURSO", "2026-12-31", true, "#9B87F5")
+        val daily = Tarea(2, 1, "Daily", "DOING", false, 1)
+        val lineas = csvDeLaSemana(listOf(r(90)), mapOf(1 to afc), mapOf(2 to daily)).lines()
+        lineas[0] shouldBe "﻿Fecha;Proyecto;Tarea;Tipo;Minutos;Horas"
+        lineas[1] shouldBe "2026-11-23;Portal Cliente AFC;Daily;Regular;90;1h 30m"
     }
 
     "iniciales del nombre" {

@@ -3,6 +3,7 @@ package com.example.deepsourcehorasclase.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.deepsourcehorasclase.model.csvDeLaSemana
 import com.example.deepsourcehorasclase.model.diasDeLaSemana
 import com.example.deepsourcehorasclase.model.esperadoDeLaSemana
 import com.example.deepsourcehorasclase.model.fechaDeHoy
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.File
 import java.time.LocalDate
 
 //Este es el bloque del ViewModel de la pantalla Semana
@@ -77,6 +79,16 @@ class SemanaViewModel(application: Application) : AndroidViewModel(application) 
         if (_semana.value.esSemanaActual) return
         val lunes = LocalDate.parse(_semana.value.lunes).plusDays(7).toString()
         cargarSemana(usuarioId, lunes)
+    }
+
+    //Este es el bloque que escribe el CSV de la semana en la carpeta caché y entrega el archivo
+    fun crearCsv(): File {
+        val estado = _semana.value
+        val carpeta = File(getApplication<Application>().cacheDir, "informes")
+        carpeta.mkdirs()
+        val archivo = File(carpeta, "semana-${estado.lunes}.csv")
+        archivo.writeText(csvDeLaSemana(estado.registros, estado.proyectos, estado.tareas))
+        return archivo
     }
 
     //Este es el bloque que elige un día del gráfico (tocar el mismo día lo cierra)

@@ -1,5 +1,6 @@
 package com.example.deepsourcehorasclase.view.screens
 
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,7 +31,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.core.content.FileProvider
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.deepsourcehorasclase.model.Usuario
@@ -55,6 +59,7 @@ fun SemanaScreen(
 ) {
     val estado by viewModel.semana.collectAsState()
     val hoy = fechaDeHoy()
+    val context = LocalContext.current
 
     //Este es el bloque que carga la semana actual al entrar
     LaunchedEffect(usuario.id) {
@@ -62,7 +67,29 @@ fun SemanaScreen(
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Semana") }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("Semana") },
+                actions = {
+                    //Este es el bloque del botón Exportar: arma el CSV y abre el menú de compartir
+                    TextButton(
+                        onClick = {
+                            val archivo = viewModel.crearCsv()
+                            val uri = FileProvider.getUriForFile(context, "${context.packageName}.provider", archivo)
+                            val intent = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/csv"
+                                putExtra(Intent.EXTRA_STREAM, uri)
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }
+                            context.startActivity(Intent.createChooser(intent, "Exportar semana"))
+                        },
+                        enabled = !estado.cargando && estado.error == null && estado.registros.isNotEmpty()
+                    ) {
+                        Text("Exportar")
+                    }
+                }
+            )
+        },
         bottomBar = { BarraInferior(navController, "semana", usuario.perfil == "LEADER") }
     ) { innerPadding ->
 
