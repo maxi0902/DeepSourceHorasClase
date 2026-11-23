@@ -69,7 +69,7 @@
 
 ## FASE A: microservicios y web
 
-### Tarea 1: ms-usuarios
+### Task 1: ms-usuarios
 
 **Archivos:**
 - Crear: `backend/ms-usuarios/` con `pom.xml`, `mvnw`, `mvnw.cmd`, `.mvn/wrapper/maven-wrapper.properties`, `src/main/resources/application.properties`, `src/main/resources/db/migration/V1__crear_tabla_usuarios.sql`.
@@ -110,7 +110,7 @@
   - `GET /api/v1/usuarios/2/equipo` → 5 usuarios.
 - [ ] **Paso 8: commit.** `git add backend/ms-usuarios .gitignore` y `git commit -m "Microservicio de usuarios: login con BCrypt, equipo y datos de prueba"`.
 
-### Tarea 2: ms-proyectos (proyectos, integrantes y tareas)
+### Task 2: ms-proyectos (proyectos, integrantes y tareas)
 
 **Archivos:**
 - Crear: `backend/ms-proyectos/` igual que en la Tarea 1 (`server.port=8082` y `jdbc:sqlite:proyectos.db`; sin `spring-security-crypto`), más `V1__crear_tablas.sql`, que crea `proyectos`, `proyecto_usuario`, `tareas` y `registros`.
@@ -158,7 +158,7 @@
 - [ ] **Paso 5: agregar los controllers y el handler.** Si el servicio devuelve null, responde 404. POST responde 201. El handler maneja 400 (validación) y 409 (`ConflictoException`).
 - [ ] **Paso 6: commit.** `git commit -m "Microservicio de proyectos: proyectos, integrantes y tareas"`.
 
-### Tarea 3: ms-proyectos (registros y datos de prueba)
+### Task 3: ms-proyectos (registros y datos de prueba)
 
 **Archivos:**
 - Crear: `service/RegistroService.java`, `controller/RegistroController.java` y `component/ProyectoDataInitializer.java`.
@@ -208,7 +208,7 @@
   - `PUT /api/v1/tareas/5/tomar/1` da 200, y repetirlo da 409.
 - [ ] **Paso 7: commit y merge.** `git commit -m "Microservicio de proyectos: registros de horas y datos de prueba"`, luego `git checkout desarrollo && git merge --no-ff feature/microservicios -m "Merge feature/microservicios"`.
 
-### Tarea 4: plataforma web
+### Task 4: plataforma web
 
 **Archivos:**
 - Crear: `backend/ms-proyectos/src/main/resources/static/index.html`, `estilos.css` y `app.js`.
@@ -240,7 +240,7 @@
 
 ## FASE B: app
 
-### Tarea 5: Retrofit, modelos y UsuarioRepository
+### Task 5: Retrofit, modelos y UsuarioRepository
 
 **Archivos:**
 - Modificar:
@@ -304,7 +304,7 @@ open class UsuarioRepository(private val api: ApiUsuarios = RetrofitInstance.usu
 - [ ] **Paso 6: verificar en el emulador.** Entrar con `luis.gomez@deepsource.cl` / `horas123` con `ms-usuarios` encendido: pasa a Hoy. Con la clave mala: "Correo o contraseña incorrectos". Con el servicio apagado: "No se pudo conectar con el servidor".
 - [ ] **Paso 7: commit.** `git commit -m "Retrofit con los microservicios y la API de feriados, y login con ms-usuarios"`.
 
-### Tarea 6: sesión, login real, barra de 5 pestañas y Perfil
+### Task 6: sesión, login real, barra de 5 pestañas y Perfil
 
 **Archivos:**
 - Crear: `model/local/SesionDataStore.kt` y `viewmodel/SesionViewModel.kt`.
@@ -341,7 +341,7 @@ fun cerrarSesion()
   - Con `ms-usuarios` apagado: "No se pudo conectar con el servidor" y no se cae.
 - [ ] **Paso 3: commit y merge.** `git commit -m "Login con el microservicio, sesión en DataStore y barra de 5 pestañas"`, luego el merge a `desarrollo`.
 
-### Tarea 7: CalculosHoras (funciones puras)
+### Task 7: CalculosHoras (funciones puras)
 
 **Archivos:**
 - Crear: `model/CalculosHoras.kt`.
@@ -408,7 +408,7 @@ fun millisDesdeFecha(fecha: String): Long                           // UTC, medi
 - [ ] **Paso 5: correr las pruebas.** Deben pasar todas.
 - [ ] **Paso 6: commit.** `git commit -m "Cálculos de horas y validaciones como funciones puras, con pruebas"`.
 
-### Tarea 8: feriados (API externa con una copia en Room)
+### Task 8: feriados (API externa con una copia en Room)
 
 **Archivos:**
 - Crear: `model/local/entity/FeriadoEntity.kt`, `model/local/dao/FeriadoDao.kt` y `model/repository/FeriadoRepository.kt`.
@@ -438,7 +438,7 @@ open class FeriadoRepository(private val dao: FeriadoDao, private val api: ApiFe
 - [ ] **Paso 4: correr las pruebas.** Deben pasar, y `assembleDebug` debe compilar.
 - [ ] **Paso 5: commit.** `git commit -m "Feriados de Chile con Retrofit y copia en Room"`.
 
-### Tarea 9: registros remotos (repositorios, Hoy, Registrar y Corregir)
+### Task 9: registros remotos (repositorios, Hoy, Registrar y Corregir)
 
 Es una sola tarea porque `HorasViewModel` maneja tanto Hoy como el formulario: si se cambia por partes, deja de compilar.
 
@@ -535,7 +535,7 @@ fun colorDeProyecto(hex: String): Color                              // android.
   - Con `ms-proyectos` apagado: Hoy muestra el error con Reintentar, el formulario muestra el Snackbar y no se cae.
 - [ ] **Paso 7: commit y merge.** `git commit -m "Registros de horas en el microservicio: Hoy, registrar, corregir y borrar"`, luego `git checkout desarrollo && git merge --no-ff feature/hoy-registrar-remoto`.
 
-### Tarea 10: Proyectos, Detalle y Tomar tareas
+### Task 10: Proyectos, Detalle y Tomar tareas
 
 **Archivos:**
 - Crear: `viewmodel/ProyectosViewModel.kt`, `view/screens/ProyectosScreen.kt` y `view/screens/DetalleProyectoScreen.kt`.
@@ -580,7 +580,7 @@ fun limpiarMensaje()
   - Con `ms-proyectos` apagado: no se cae.
 - [ ] **Paso 4: commit y merge.** `git commit -m "Proyectos, detalle y tomar tareas desde la app"`, luego el merge.
 
-### Tarea 11: Semana con el detalle del día
+### Task 11: Semana con el detalle del día
 
 **Archivos:**
 - Crear: `viewmodel/SemanaViewModel.kt`, `view/screens/SemanaScreen.kt` y `view/components/GraficoSemana.kt`.
@@ -617,7 +617,7 @@ fun elegirDia(fecha: String?)
   - Con internet cortado en el emulador y Room vacío (`adb shell pm clear` y luego login): aparece el aviso de sin feriados y no se cae.
 - [ ] **Paso 4: commit y merge.** `git commit -m "Semana con gráfico, detalle del día y resumen por proyecto"`, luego el merge.
 
-### Tarea 12: Equipo (solo el líder)
+### Task 12: Equipo (solo el líder)
 
 **Archivos:**
 - Crear: `viewmodel/EquipoViewModel.kt` y `view/screens/EquipoScreen.kt`.
@@ -639,7 +639,7 @@ val equipo: StateFlow<EquipoUiState>;  fun cargarEquipo(liderId: Int)   // equip
 - [ ] **Paso 3: verificar en el emulador con Ana.** Debe decir "3 de 5 registraron hoy" y "Faltan Diego Fuentes y Matías Herrera.". Registrar como Diego, volver a Ana y entrar a Equipo: "4 de 5". Con un servicio apagado: no se cae.
 - [ ] **Paso 4: commit y merge.** `git commit -m "Equipo del líder: quién registró hoy y horas de la semana"`, luego el merge.
 
-### Tarea 13: APK firmado, README y documentación
+### Task 13: APK firmado, README y documentación
 
 **Archivos:**
 - Crear: `firma/deepsource-horas.jks`, `entregables/DeepSourceHoras-firmado.apk` y `backend/README.md` (endpoints).
@@ -653,7 +653,7 @@ val equipo: StateFlow<EquipoUiState>;  fun cargarEquipo(liderId: Int)   // equip
 - [ ] **Paso 6: correr todas las pruebas.** Las de los 2 servicios y las de la app deben pasar.
 - [ ] **Paso 7: commit y merge.** `git commit -m "APK firmado, README y documentación de los microservicios"`, luego el merge.
 
-### Tarea 14: exportar a CSV (solo si sobra tiempo)
+### Task 14: exportar a CSV (solo si sobra tiempo)
 
 **Archivos:**
 - Modificar: `model/CalculosHoras.kt` (agregar `csvDeLaSemana`), `SemanaScreen.kt` y `res/xml/file_paths.xml` (agregar `<cache-path name="informes" path="informes/"/>`).
