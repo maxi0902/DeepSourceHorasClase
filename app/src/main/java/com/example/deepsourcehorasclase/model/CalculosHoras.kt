@@ -171,6 +171,10 @@ fun filtrarProyectos(proyectos: List<Proyecto>, busqueda: String, estado: String
             it.cliente.contains(busqueda.trim(), ignoreCase = true))
     }
 
+//Este es el bloque de las iniciales de una persona, por ejemplo "LG" para Luis Gómez
+fun iniciales(nombre: String): String =
+    nombre.split(" ").filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }
+
 //Este es el bloque del texto de quiénes faltan por registrar hoy
 fun textoFaltan(nombres: List<String>): String = when (nombres.size) {
     0 -> ""

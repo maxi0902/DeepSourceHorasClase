@@ -16,7 +16,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.deepsourcehorasclase.view.screens.DetalleProyectoScreen
-import com.example.deepsourcehorasclase.view.screens.EnConstruccionScreen
+import com.example.deepsourcehorasclase.view.screens.EquipoScreen
 import com.example.deepsourcehorasclase.view.screens.HoyScreen
 import com.example.deepsourcehorasclase.view.screens.ProyectosScreen
 import com.example.deepsourcehorasclase.view.screens.LoginScreen
@@ -24,6 +24,7 @@ import com.example.deepsourcehorasclase.view.screens.PerfilScreen
 import com.example.deepsourcehorasclase.view.screens.RegistroHorasScreen
 import com.example.deepsourcehorasclase.view.screens.SemanaScreen
 import com.example.deepsourcehorasclase.viewmodel.AjustesViewModel
+import com.example.deepsourcehorasclase.viewmodel.EquipoViewModel
 import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 import com.example.deepsourcehorasclase.viewmodel.PerfilViewModel
 import com.example.deepsourcehorasclase.viewmodel.ProyectosViewModel
@@ -41,6 +42,7 @@ fun AppNavigation(ajustesViewModel: AjustesViewModel) {
     val perfilViewModel: PerfilViewModel = viewModel()
     val proyectosViewModel: ProyectosViewModel = viewModel()
     val semanaViewModel: SemanaViewModel = viewModel()
+    val equipoViewModel: EquipoViewModel = viewModel()
 
     val usuario by sesionViewModel.usuario.collectAsState()
     val cargando by sesionViewModel.cargando.collectAsState()
@@ -55,7 +57,6 @@ fun AppNavigation(ajustesViewModel: AjustesViewModel) {
 
     //Este es el bloque que elige la primera pantalla: Hoy si ya hay sesión, si no Login
     val inicio = remember { if (usuario != null) "hoy" else "login" }
-    val esLider = usuario?.perfil == "LEADER"
 
     //Este es el bloque de las rutas
     NavHost(
@@ -85,7 +86,7 @@ fun AppNavigation(ajustesViewModel: AjustesViewModel) {
             usuario?.let { SemanaScreen(navController, semanaViewModel, it) }
         }
         composable("equipo") {
-            EnConstruccionScreen(navController, "Equipo", "equipo", esLider)
+            usuario?.let { EquipoScreen(navController, equipoViewModel, it) }
         }
         composable("perfil") {
             PerfilScreen(navController, perfilViewModel, ajustesViewModel, sesionViewModel)
