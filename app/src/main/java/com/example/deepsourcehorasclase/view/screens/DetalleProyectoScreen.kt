@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -184,8 +184,8 @@ fun DetalleProyectoScreen(
                             modifier = Modifier.padding(vertical = 16.dp))
                     }
                     LazyColumn {
-                        itemsIndexed(estado.misTareas, key = { _, tarea -> tarea.id }) { indice, tarea ->
-                            if (indice > 0) {
+                        items(estado.misTareas, key = { it.id }) { tarea ->
+                            if (tarea != estado.misTareas.first()) {
                                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             }
                             Row(
@@ -221,8 +221,8 @@ fun DetalleProyectoScreen(
                         Text("No hay tareas disponibles.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     LazyColumn {
-                        itemsIndexed(estado.disponibles, key = { _, tarea -> tarea.id }) { indice, tarea ->
-                            if (indice > 0) {
+                        items(estado.disponibles, key = { it.id }) { tarea ->
+                            if (tarea != estado.disponibles.first()) {
                                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             }
                             Row(

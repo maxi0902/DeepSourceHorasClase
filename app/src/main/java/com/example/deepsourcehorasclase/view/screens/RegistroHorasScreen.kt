@@ -19,7 +19,6 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -215,10 +214,7 @@ fun RegistroHorasScreen(
                         onClick = { mostrarCalendario = true },
                         label = { Text(if (esOtroDia && estado.fecha.isNotBlank()) fechaCorta(estado.fecha) else "Otro día") },
                         leadingIcon = { Icon(Icons.Outlined.CalendarMonth, contentDescription = null,
-                            modifier = Modifier.padding(2.dp)) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            iconColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                            modifier = Modifier.padding(2.dp)) }
                     )
                 }
                 estado.feriadoDelDia?.let {

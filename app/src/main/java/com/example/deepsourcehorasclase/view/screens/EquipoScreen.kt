@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -98,8 +98,8 @@ fun EquipoScreen(
 
             //Este es el bloque de la lista de integrantes, separados por una línea fina
             LazyColumn {
-                itemsIndexed(estado.filas, key = { _, fila -> fila.usuario.id }) { indice, fila ->
-                    if (indice > 0) {
+                items(estado.filas, key = { it.usuario.id }) { fila ->
+                    if (fila != estado.filas.first()) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant,
                             modifier = Modifier.padding(start = 56.dp))
                     }

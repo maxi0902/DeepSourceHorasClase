@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -30,10 +29,10 @@ fun FilaRegistro(registro: Registro, proyecto: Proyecto, tarea: String, onClick:
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(vertical = 12.dp),
-        verticalAlignment = Alignment.Top
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        MarcaProyecto(proyecto.color, Modifier.padding(top = 6.dp))
+        MarcaProyecto(proyecto.color)
         Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(text = tarea, style = MaterialTheme.typography.titleMedium)
@@ -44,7 +43,7 @@ fun FilaRegistro(registro: Registro, proyecto: Proyecto, tarea: String, onClick:
         Text(text = formatearHoras(registro.minutos), style = MaterialTheme.typography.titleMedium)
 
         //Este es el bloque del botón para borrar el registro
-        IconButton(onClick = onBorrar, modifier = Modifier.offset(x = 8.dp, y = (-12).dp)) {
+        IconButton(onClick = onBorrar) {
             Icon(Icons.Outlined.Delete, contentDescription = "Borrar registro",
                 tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
