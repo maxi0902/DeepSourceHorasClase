@@ -1,7 +1,6 @@
 package com.example.deepsourcehorasclase.view.components
 
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,15 +18,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.deepsourcehorasclase.model.horasCortas
 
-//Este es el bloque del gráfico de barras de la semana, de lunes a domingo, con la meta de 9h punteada
+//Este es el bloque del gráfico de barras de la semana, de lunes a domingo, con la línea de la meta de 9h
 @Composable
 fun GraficoSemana(
     dias: List<String>,
@@ -42,27 +38,20 @@ fun GraficoSemana(
     val maximo = maxOf(jornada, minutos.maxOrNull() ?: 0)
     val altoGrafico = 140
     val altoMeta = 2 + jornada * (altoGrafico - 2) / maximo
+    val altoCaja = altoGrafico + 12
     val colorMeta = MaterialTheme.colorScheme.outline
 
     Row(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.weight(1f)) {
-            Box(modifier = Modifier.fillMaxWidth().height(altoGrafico.dp)) {
-                //Este es el bloque de la línea punteada de la meta diaria
-                Canvas(
+            Box(modifier = Modifier.fillMaxWidth().height(altoCaja.dp)) {
+                //Este es el bloque de la línea de la meta diaria, a la altura de 9h
+                Box(
                     modifier = Modifier
+                        .padding(top = (altoCaja - altoMeta).dp)
                         .fillMaxWidth()
                         .height(1.dp)
-                        .align(Alignment.BottomStart)
-                        .offset(y = -altoMeta.dp)
-                ) {
-                    drawLine(
-                        color = colorMeta,
-                        start = Offset(0f, 0f),
-                        end = Offset(size.width, 0f),
-                        strokeWidth = 2f,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f))
-                    )
-                }
+                        .background(colorMeta)
+                )
 
                 //Este es el bloque de las barras de cada día
                 Row(modifier = Modifier.fillMaxWidth().align(Alignment.BottomStart)) {
@@ -126,14 +115,14 @@ fun GraficoSemana(
         }
 
         //Este es el bloque del texto 9h al lado de la línea de la meta
-        Box(modifier = Modifier.width(32.dp).height(altoGrafico.dp)) {
+        Box(modifier = Modifier.width(32.dp).height(altoCaja.dp)) {
             Text(
                 "${jornada / 60}h",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .offset(y = (-altoMeta + 8).dp)
+                    .align(Alignment.TopEnd)
+                    .padding(top = (altoCaja - altoMeta - 8).dp)
             )
         }
     }

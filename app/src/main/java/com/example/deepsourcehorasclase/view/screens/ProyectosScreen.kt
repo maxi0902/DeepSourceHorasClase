@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Search
@@ -115,8 +115,8 @@ fun ProyectosScreen(
 
                 //Este es el bloque de la lista de proyectos, separados por una línea fina
                 LazyColumn {
-                    itemsIndexed(proyectos, key = { _, proyecto -> proyecto.id }) { indice, proyecto ->
-                        if (indice > 0) {
+                    items(proyectos, key = { it.id }) { proyecto ->
+                        if (proyecto != proyectos.first()) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant,
                                 modifier = Modifier.padding(start = 28.dp))
                         }

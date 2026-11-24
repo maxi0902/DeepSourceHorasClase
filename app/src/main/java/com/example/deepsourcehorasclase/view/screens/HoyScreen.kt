@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -192,8 +192,8 @@ fun HoyScreen(
 
             //Este es el bloque de la lista de registros, separados por una línea fina
             LazyColumn(modifier = Modifier.weight(1f, fill = false)) {
-                itemsIndexed(hoy.registrosHoy, key = { _, registro -> registro.id ?: 0 }) { indice, registro ->
-                    if (indice > 0) {
+                items(hoy.registrosHoy, key = { it.id ?: 0 }) { registro ->
+                    if (registro != hoy.registrosHoy.first()) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant,
                             modifier = Modifier.padding(start = 28.dp))
                     }
