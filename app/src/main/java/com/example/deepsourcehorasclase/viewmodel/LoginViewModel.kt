@@ -5,15 +5,16 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.deepsourcehorasclase.model.repository.UsuarioRepository
 import com.example.deepsourcehorasclase.model.LoginResult
+import com.example.deepsourcehorasclase.model.Usuario
 import com.example.deepsourcehorasclase.model.local.guardarSesion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-//Este es el bloque del ViewModel del login
-class LoginViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = UsuarioRepository()
+//Este es el bloque del ViewModel del login (open para poder probarlo, como en la guía 15)
+open class LoginViewModel(application: Application) : AndroidViewModel(application) {
+    protected open val repository = UsuarioRepository()
 
     //Este es el bloque de los estados del login
     private val _email = MutableStateFlow("")
@@ -67,7 +68,7 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
             _isError.value = false
             when(val result = repository.login(email.value, password.value)){
                 is LoginResult.Success -> {
-                    guardarSesion(getApplication(), result.usuario)
+                    guardarEnSesion(result.usuario)
                     _loginMessage.value = "Ingreso correcto"
                     _loginExitoso.value = true
                 }
@@ -78,5 +79,10 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
             }
             _isLoading.value = false
         }
+    }
+
+    //Este es el bloque que guarda la sesión en DataStore (las pruebas lo cambian porque no hay teléfono)
+    protected open suspend fun guardarEnSesion(usuario: Usuario) {
+        guardarSesion(getApplication(), usuario)
     }
 }

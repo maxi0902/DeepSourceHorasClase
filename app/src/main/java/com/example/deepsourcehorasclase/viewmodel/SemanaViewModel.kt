@@ -23,13 +23,13 @@ import kotlinx.coroutines.launch
 import java.io.File
 import java.time.LocalDate
 
-//Este es el bloque del ViewModel de la pantalla Semana
-class SemanaViewModel(application: Application) : AndroidViewModel(application) {
+//Este es el bloque del ViewModel de la pantalla Semana (open para poder probarlo, como en la guía 15)
+open class SemanaViewModel(application: Application) : AndroidViewModel(application) {
 
-    //Este es el bloque de los repositorios
-    private val registroRepository = RegistroRepository()
-    private val proyectoRepository = ProyectoRepository()
-    private val feriadoRepository = FeriadoRepository(AppDatabase.get(application).feriadoDao())
+    //Este es el bloque de los repositorios (las pruebas los cambian por unos con la API simulada)
+    protected open val registroRepository = RegistroRepository()
+    protected open val proyectoRepository = ProyectoRepository()
+    protected open val feriadoRepository: FeriadoRepository by lazy { FeriadoRepository(AppDatabase.get(application).feriadoDao()) }
 
     //Este es el bloque del estado de la semana
     private val _semana = MutableStateFlow(SemanaUiState())
