@@ -172,13 +172,14 @@ fun RegistroHorasScreen(
                 //Este es el bloque de la tarea: solo las tuyas abiertas o en curso de ese proyecto
                 if (estado.proyectoId != null) {
                     val tareasDelProyecto = estado.tareas.filter { it.proyectoId == estado.proyectoId }
+                    val colorDelProyecto = estado.proyectos.find { it.id == estado.proyectoId }?.color
                     if (tareasDelProyecto.isEmpty()) {
                         Text("No tienes tareas abiertas en este proyecto. Tómalas en Proyectos.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     } else {
                         CampoDesplegable(
                             label = "Tarea",
-                            opciones = tareasDelProyecto.map { Opcion(it.id, it.nombre) },
+                            opciones = tareasDelProyecto.map { Opcion(it.id, it.nombre, colorDelProyecto) },
                             elegida = estado.tareaId,
                             onElegir = { viewModel.onTareaChange(it) },
                             ayuda = "Solo tus tareas abiertas o en curso de este proyecto.",
