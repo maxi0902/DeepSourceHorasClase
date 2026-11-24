@@ -7,6 +7,7 @@ import com.example.deepsourcehorasclase.model.csvDeLaSemana
 import com.example.deepsourcehorasclase.model.calcularMinutos
 import com.example.deepsourcehorasclase.model.diasDeLaSemana
 import com.example.deepsourcehorasclase.model.esperadoDeLaSemana
+import com.example.deepsourcehorasclase.model.fechaCorta
 import com.example.deepsourcehorasclase.model.fechaDesdeMillis
 import com.example.deepsourcehorasclase.model.filtrarProyectos
 import com.example.deepsourcehorasclase.model.hayErrores
@@ -189,5 +190,10 @@ class CalculosHorasTest : StringSpec({
     "minutosPorTarea suma por tarea" {
         val registros = listOf(r(60).copy(tareaId = 7), r(30).copy(tareaId = 8), r(15).copy(tareaId = 7))
         minutosPorTarea(registros) shouldBe mapOf(7 to 75, 8 to 30)
+    }
+
+    "fecha corta para el título de Hoy" {
+        fechaCorta("2026-11-24") shouldBe "mar 24 nov"
+        fechaCorta("2026-11-30") shouldBe "lun 30 nov"
     }
 })

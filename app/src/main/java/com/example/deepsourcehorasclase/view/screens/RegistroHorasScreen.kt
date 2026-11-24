@@ -3,20 +3,24 @@ package com.example.deepsourcehorasclase.view.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -43,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.deepsourcehorasclase.model.Usuario
 import com.example.deepsourcehorasclase.model.calcularMinutos
+import com.example.deepsourcehorasclase.model.fechaCorta
 import com.example.deepsourcehorasclase.model.fechaDeHoy
 import com.example.deepsourcehorasclase.model.fechaDesdeMillis
 import com.example.deepsourcehorasclase.model.formatearHoras
@@ -50,8 +55,10 @@ import com.example.deepsourcehorasclase.model.millisDesdeFecha
 import com.example.deepsourcehorasclase.model.textoTipoHora
 import com.example.deepsourcehorasclase.view.components.BotonOpcion
 import com.example.deepsourcehorasclase.view.components.BotonRegistrar
+import com.example.deepsourcehorasclase.view.components.CampoDesplegable
 import com.example.deepsourcehorasclase.view.components.CampoTexto
 import com.example.deepsourcehorasclase.view.components.MensajeError
+import com.example.deepsourcehorasclase.view.components.Opcion
 import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 import java.time.LocalDate
 
@@ -64,11 +71,13 @@ fun RegistroHorasScreen(
     usuario: Usuario
 ) {
     val estado by viewModel.estado.collectAsState()
+    val resumenHoy by viewModel.hoy.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     var mostrarCalendario by remember { mutableStateOf(false) }
     val corrigiendo = estado.registroId != null
     val hoy = fechaDeHoy()
     val ayer = LocalDate.parse(hoy).minusDays(1).toString()
+    val tiposDeHora = listOf("REGULAR", "EXTRA", "NO_FACTURABLE")
 
     //Este es el bloque del texto del botón en tiempo real
     val total = calcularMinutos(estado.horas, estado.minutos)
@@ -98,19 +107,21 @@ fun RegistroHorasScreen(
         topBar = {
             TopAppBar(
                 title = { Text(if (corrigiendo) "Corregir registro" else "Registrar horas") },
+                //Este es el bloque de la X para cancelar
+                navigationIcon = {
+                    IconButton(onClick = {
+                        viewModel.limpiarFormulario()
+                        navController.popBackStack()
+                    }) {
+                        Icon(Icons.Outlined.Close, contentDescription = "Cancelar")
+                    }
+                },
                 actions = {
                     //Este es el bloque del botón Eliminar, solo al corregir
                     if (corrigiendo) {
                         IconButton(onClick = { viewModel.eliminarRegistro(estado.registroId ?: 0, usuario.id) }) {
-                            Icon(Icons.Default.Delete, contentDescription = "Eliminar registro")
+                            Icon(Icons.Outlined.Delete, contentDescription = "Eliminar registro")
                         }
-                    }
-                    //Este es el bloque del botón Cancelar
-                    TextButton(onClick = {
-                        viewModel.limpiarFormulario()
-                        navController.popBackStack()
-                    }) {
-                        Text("Cancelar")
                     }
                 }
             )
@@ -122,7 +133,6 @@ fun RegistroHorasScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 24.dp, vertical = 8.dp)
         ) {
             //Este es el bloque sin conexión: si no llegaron los proyectos, se muestra Reintentar
             if (estado.errorServidor != null && estado.proyectos.isEmpty()) {
@@ -131,80 +141,85 @@ fun RegistroHorasScreen(
             }
 
             Column(
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
             ) {
                 //Este es el bloque del usuario, que siempre es quien inició sesión
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Lock, contentDescription = null)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text("Usuario: ${usuario.nombre} (tú)")
-                }
-                Text("Las horas siempre quedan a tu nombre.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedTextField(
+                    value = "${usuario.nombre} (tú)",
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("Usuario") },
+                    leadingIcon = { Icon(Icons.Outlined.Person, contentDescription = null) },
+                    trailingIcon = { Icon(Icons.Outlined.Lock, contentDescription = "Bloqueado") },
+                    supportingText = { Text("Las horas siempre quedan a tu nombre.") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
 
                 //Este es el bloque del proyecto
-                Text("Proyecto", style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.padding(top = 8.dp))
-                for (proyecto in estado.proyectos) {
-                    BotonOpcion(
-                        texto = proyecto.nombre,
-                        elegido = estado.proyectoId == proyecto.id,
-                        onClick = { viewModel.onProyectoChange(proyecto.id) },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-                estado.errores.proyecto?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error)
-                }
+                CampoDesplegable(
+                    label = "Proyecto",
+                    opciones = estado.proyectos.map { Opcion(it.id, it.nombre, it.color) },
+                    elegida = estado.proyectoId,
+                    onElegir = { viewModel.onProyectoChange(it) },
+                    error = estado.errores.proyecto
+                )
 
                 //Este es el bloque de la tarea: solo las tuyas abiertas o en curso de ese proyecto
                 if (estado.proyectoId != null) {
-                    Text("Tarea", style = MaterialTheme.typography.titleSmall,
-                        modifier = Modifier.padding(top = 8.dp))
                     val tareasDelProyecto = estado.tareas.filter { it.proyectoId == estado.proyectoId }
                     if (tareasDelProyecto.isEmpty()) {
                         Text("No tienes tareas abiertas en este proyecto. Tómalas en Proyectos.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    for (tarea in tareasDelProyecto) {
-                        BotonOpcion(
-                            texto = tarea.nombre,
-                            elegido = estado.tareaId == tarea.id,
-                            onClick = { viewModel.onTareaChange(tarea.id) },
-                            modifier = Modifier.fillMaxWidth()
+                    } else {
+                        CampoDesplegable(
+                            label = "Tarea",
+                            opciones = tareasDelProyecto.map { Opcion(it.id, it.nombre) },
+                            elegida = estado.tareaId,
+                            onElegir = { viewModel.onTareaChange(it) },
+                            ayuda = "Solo tus tareas abiertas o en curso de este proyecto.",
+                            error = estado.errores.tarea
                         )
                     }
                 }
-                estado.errores.tarea?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error)
-                }
 
                 //Este es el bloque del día: Hoy, Ayer u Otro día con el calendario
-                Text("Día", style = MaterialTheme.typography.titleSmall,
+                Text("Día", style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp))
+                val esOtroDia = estado.fecha != hoy && estado.fecha != ayer
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
                         selected = estado.fecha == hoy,
                         onClick = { viewModel.onFechaChange(hoy) },
-                        label = { Text("Hoy") }
+                        label = { Text("Hoy, ${fechaCorta(hoy).substringBeforeLast(" ")}") },
+                        leadingIcon = if (estado.fecha == hoy) {
+                            { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.padding(2.dp)) }
+                        } else null
                     )
                     FilterChip(
                         selected = estado.fecha == ayer,
                         onClick = { viewModel.onFechaChange(ayer) },
-                        label = { Text("Ayer") }
+                        label = { Text("Ayer") },
+                        leadingIcon = if (estado.fecha == ayer) {
+                            { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.padding(2.dp)) }
+                        } else null
                     )
                     FilterChip(
-                        selected = estado.fecha != hoy && estado.fecha != ayer,
+                        selected = esOtroDia,
                         onClick = { mostrarCalendario = true },
-                        label = { Text("Otro día") }
+                        label = { Text(if (esOtroDia && estado.fecha.isNotBlank()) fechaCorta(estado.fecha) else "Otro día") },
+                        leadingIcon = { Icon(Icons.Outlined.CalendarMonth, contentDescription = null,
+                            modifier = Modifier.padding(2.dp)) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            iconColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     )
                 }
-                Text("Día elegido: ${estado.fecha.split("-").reversed().joinToString("/")}",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                 estado.feriadoDelDia?.let {
                     Text("Feriado: $it", color = MaterialTheme.colorScheme.tertiary)
                 }
@@ -213,10 +228,10 @@ fun RegistroHorasScreen(
                 }
 
                 //Este es el bloque de las horas y los minutos
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.padding(top = 8.dp)
-                ) {
+                Text("Tiempo dedicado", style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CampoTexto(
                         valor = estado.horas,
                         error = estado.errores.horas,
@@ -236,18 +251,40 @@ fun RegistroHorasScreen(
                     Text(it, color = MaterialTheme.colorScheme.error)
                 }
 
-                //Este es el bloque del tipo de hora
-                Text("Tipo de hora", style = MaterialTheme.typography.titleSmall)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (codigo in listOf("REGULAR", "EXTRA", "NO_FACTURABLE")) {
+                //Este es el bloque de los atajos de duración: llenan las horas y los minutos con un toque
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Rápido", style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    for (atajo in listOf(30, 60, 120, 240)) {
                         BotonOpcion(
-                            texto = textoTipoHora(codigo),
-                            elegido = estado.tipoHora == codigo,
-                            onClick = { viewModel.onTipoHoraChange(codigo) },
-                            modifier = Modifier.weight(1f)
+                            texto = if (atajo < 60) "0h 30m" else "${atajo / 60}h",
+                            elegido = total == atajo,
+                            onClick = {
+                                viewModel.onHorasChange("${atajo / 60}")
+                                viewModel.onMinutosChange("${atajo % 60}")
+                            }
                         )
                     }
                 }
+
+                //Este es el bloque que dice cuánto llevarás hoy con este registro
+                if (!corrigiendo && estado.fecha == hoy && total > 0) {
+                    Text("Con este registro llevarás ${formatearHoras(resumenHoy.totalHoy + total)} hoy.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+
+                //Este es el bloque del tipo de hora
+                CampoDesplegable(
+                    label = "Tipo de hora",
+                    opciones = tiposDeHora.mapIndexed { indice, codigo -> Opcion(indice, textoTipoHora(codigo)) },
+                    elegida = tiposDeHora.indexOf(estado.tipoHora),
+                    onElegir = { viewModel.onTipoHoraChange(tiposDeHora[it]) },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                )
 
                 //Este es el bloque de la descripción (opcional, máximo 200 caracteres)
                 OutlinedTextField(
@@ -260,13 +297,16 @@ fun RegistroHorasScreen(
                 )
             }
 
-            //Este es el bloque del botón Registrar
-            BotonRegistrar(
-                texto = textoBoton,
-                listo = formularioListo,
-                guardando = estado.guardando,
-                onClick = { viewModel.guardarRegistro(usuario.id) }
-            )
+            //Este es el bloque del botón Registrar, fijo abajo
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                BotonRegistrar(
+                    texto = textoBoton,
+                    listo = formularioListo,
+                    guardando = estado.guardando,
+                    onClick = { viewModel.guardarRegistro(usuario.id) }
+                )
+            }
         }
     }
 

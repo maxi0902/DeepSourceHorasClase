@@ -12,10 +12,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -60,8 +61,8 @@ fun EquipoScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 24.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             //Este es el bloque de los estados: cargando, sin conexión o sin integrantes
             if (estado.cargando && estado.filas.isEmpty()) {
@@ -82,47 +83,58 @@ fun EquipoScreen(
             //Este es el bloque del resumen de hoy
             val registraron = estado.filas.count { it.minutosHoy > 0 }
             val faltan = estado.filas.filter { it.minutosHoy == 0 }.map { it.usuario.nombre }
-            Text("$registraron de ${estado.filas.size} registraron hoy", style = MaterialTheme.typography.titleLarge)
+            Text("$registraron de ${estado.filas.size} registraron hoy", style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(top = 8.dp))
             if (faltan.isNotEmpty()) {
-                Text(textoFaltan(faltan), color = MaterialTheme.colorScheme.tertiary)
+                Text(textoFaltan(faltan), style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
-            Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+            Row(modifier = Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 4.dp)) {
                 Text("Integrantes", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Text("Horas de esta semana", style = MaterialTheme.typography.labelMedium)
+                Text("Horas de esta semana", style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
 
-            //Este es el bloque de la lista de integrantes
+            //Este es el bloque de la lista de integrantes, separados por una línea fina
             LazyColumn {
-                items(estado.filas, key = { it.usuario.id }) { fila ->
+                itemsIndexed(estado.filas, key = { _, fila -> fila.usuario.id }) { indice, fila ->
+                    if (indice > 0) {
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant,
+                            modifier = Modifier.padding(start = 56.dp))
+                    }
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 8.dp),
+                            .padding(vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         //Este es el bloque del círculo con las iniciales
                         Box(
                             modifier = Modifier
                                 .size(40.dp)
-                                .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(iniciales(fila.usuario.nombre), color = MaterialTheme.colorScheme.onPrimaryContainer)
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(fila.usuario.nombre)
-                            Text("${fila.usuario.perfil} · ${fila.usuario.cargo}",
-                                style = MaterialTheme.typography.bodySmall,
+                            Text(iniciales(fila.usuario.nombre), style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Spacer(modifier = Modifier.width(16.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(fila.usuario.nombre, style = MaterialTheme.typography.titleMedium)
+                            Text("${fila.usuario.perfil} · ${fila.usuario.cargo}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        //Este es el bloque de las horas: la semana arriba y hoy abajo (amarillo si no registró)
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text(formatearHoras(fila.minutosSemana), style = MaterialTheme.typography.titleMedium)
                             Text(
                                 text = if (fila.minutosHoy > 0) "hoy ${formatearHoras(fila.minutosHoy)}" else "hoy sin registros",
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodyMedium,
                                 color = if (fila.minutosHoy > 0) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.tertiary
                             )
                         }
-                        Text(formatearHoras(fila.minutosSemana))
                     }
                 }
             }

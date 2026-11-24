@@ -6,11 +6,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -19,10 +25,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -80,6 +90,9 @@ fun LoginScreen(
     onPasswordChange: (String) -> Unit,
     onLoginClick: () -> Unit
 ) {
+    //Este es el bloque del ojo que muestra u oculta la contraseña
+    var verClave by remember { mutableStateOf(false) }
+
     Scaffold { innerPadding ->
 
         Column(
@@ -109,7 +122,8 @@ fun LoginScreen(
 
                 Text(text = "Entra con la misma cuenta que usas en la plataforma de DeepSource.",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp))
 
                 //Este es el bloque del campo correo
                 OutlinedTextField(
@@ -118,10 +132,8 @@ fun LoginScreen(
                     label = { Text("Correo") },
                     singleLine = true,
                     isError = emailError != null,
-                    supportingText = {
-                        emailError?.let {
-                            Text(it, color = MaterialTheme.colorScheme.error)
-                        }
+                    supportingText = emailError?.let {
+                        { Text(it, color = MaterialTheme.colorScheme.error) }
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -132,12 +144,18 @@ fun LoginScreen(
                     onValueChange = onPasswordChange,
                     label = { Text("Contraseña") },
                     singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
-                    isError = passwordError != null,
-                    supportingText = {
-                        passwordError?.let {
-                            Text(it, color = MaterialTheme.colorScheme.error)
+                    visualTransformation = if (verClave) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        IconButton(onClick = { verClave = !verClave }) {
+                            Icon(
+                                imageVector = if (verClave) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                contentDescription = if (verClave) "Ocultar contraseña" else "Mostrar contraseña"
+                            )
                         }
+                    },
+                    isError = passwordError != null,
+                    supportingText = passwordError?.let {
+                        { Text(it, color = MaterialTheme.colorScheme.error) }
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -152,9 +170,16 @@ fun LoginScreen(
                 Button(
                     onClick = onLoginClick,
                     enabled = !isLoading,
-                    modifier = Modifier.fillMaxWidth()
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
                 ) {
-                    Text(text = "Ingresar")
+                    if (isLoading) {
+                        CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                    } else {
+                        Text(text = "Ingresar", style = MaterialTheme.typography.titleMedium)
+                    }
                 }
             }
         }
