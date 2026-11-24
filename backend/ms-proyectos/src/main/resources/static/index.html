@@ -3,92 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DeepSource · Plataforma de proyectos</title>
-    <link rel="stylesheet" href="estilos.css">
+    <meta name="color-scheme" content="dark">
+    <title>DeepSource · Mis Proyectos</title>
+    <link rel="stylesheet" href="estilos.css?v=3">
 </head>
 <body>
+<div class="app">
 
-    <!-- Este es el bloque del encabezado con el botón Actualizar -->
-    <header class="encabezado">
-        <div>
-            <p class="marca">DeepSource</p>
-            <h1>Plataforma de proyectos</h1>
-            <p class="ayuda">Aquí el líder crea los proyectos y las tareas. Los trabajadores las ven y las toman desde la app.</p>
-        </div>
-        <button class="boton" onclick="cargarTodo()">Actualizar</button>
-    </header>
+    <!-- Este es el bloque del menú lateral -->
+    <aside class="lateral">
+        <p class="logo"><span class="logo-punto"></span>DeepSource</p>
+        <nav class="menu">
+            <button class="menu-item activo" data-menu="proyectos" onclick="irA('proyectos')">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2h9A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>
+                Mis Proyectos
+            </button>
+            <button class="menu-item" data-menu="horas" onclick="irA('horas')">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+                Horas registradas
+            </button>
+        </nav>
+    </aside>
 
-    <!-- Este es el bloque del aviso para errores y confirmaciones -->
-    <div id="aviso" class="aviso oculto"></div>
+    <div class="principal">
 
-    <main class="contenido">
+        <!-- Este es el bloque de la barra de arriba con el botón Actualizar y el usuario -->
+        <header class="barra">
+            <span id="ultimaCarga" class="ultima-carga"></span>
+            <button class="boton-borde" onclick="cargarTodo()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg>
+                Actualizar
+            </button>
+            <svg class="campana" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            <div class="usuario-actual">
+                <span class="avatar" style="background:#7C5CFF">AP</span>
+                <div><small>Líder de proyecto</small><strong>Ana Pérez</strong></div>
+            </div>
+        </header>
 
-        <!-- Este es el bloque de los formularios -->
-        <section class="columna-formularios">
+        <main class="contenido">
 
-            <!-- Este es el bloque del formulario Nuevo proyecto -->
-            <form class="tarjeta" onsubmit="crearProyecto(event)">
-                <h2>Nuevo proyecto</h2>
-                <label>Nombre <input id="proyectoNombre" required></label>
-                <label>Cliente <input id="proyectoCliente" required></label>
-                <label>Líder <select id="proyectoLider"></select></label>
-                <label>Fecha de entrega <input id="proyectoFecha" type="date"></label>
-                <label>Estado
-                    <select id="proyectoEstado">
+            <!-- Este es el bloque de la lista de proyectos -->
+            <section id="vistaProyectos">
+                <div class="titulo-fila">
+                    <h1>Mis Proyectos <span id="contadorProyectos" class="contador">0</span></h1>
+                    <button class="boton" onclick="abrirProyectoNuevo()">+ Nuevo proyecto</button>
+                </div>
+                <div class="filtros">
+                    <label class="buscador">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+                        <input id="buscarProyecto" placeholder="Buscar" oninput="dibujarProyectos()">
+                    </label>
+                    <select id="filtroEstado" onchange="dibujarProyectos()">
+                        <option value="">Estado</option>
                         <option value="EN_CURSO">En curso</option>
                         <option value="RETRASADO">Retrasado</option>
                         <option value="COMPLETADO">Completado</option>
                     </select>
-                </label>
-                <label>Avance (%) <input id="proyectoAvance" type="number" min="0" max="100" value="0"></label>
-                <label>Color <input id="proyectoColor" type="color" value="#5B48C2"></label>
-                <label class="casilla"><input id="proyectoUrgente" type="checkbox"> Tiene un ticket urgente</label>
-                <button class="boton" type="submit">Crear proyecto</button>
-            </form>
+                    <select id="filtroLider" onchange="dibujarProyectos()"></select>
+                </div>
+                <div class="tabla-desliza">
+                    <div class="tabla-proyectos">
+                        <div class="fila-titulos">
+                            <span>Nombre del proyecto</span><span>Nombre del cliente</span><span>Líder</span>
+                            <span>Progreso</span><span>Estado</span><span>Fecha límite</span><span>Tareas</span><span>Asignados</span>
+                        </div>
+                        <div id="listaProyectos"></div>
+                    </div>
+                </div>
+            </section>
 
-            <!-- Este es el bloque del formulario Nueva tarea -->
-            <form class="tarjeta" onsubmit="crearTarea(event)">
-                <h2>Nueva tarea</h2>
-                <label>Proyecto <select id="tareaProyecto"></select></label>
-                <label>Nombre <input id="tareaNombre" required></label>
-                <label>Estado inicial
-                    <select id="tareaEstado">
-                        <option value="TODO">Abierta</option>
-                        <option value="BACKLOG">Backlog</option>
+            <!-- Este es el bloque del tablero de tareas de un proyecto -->
+            <section id="vistaTablero" hidden>
+                <div class="titulo-fila">
+                    <h1 class="migas"><button class="enlace" onclick="irA('proyectos')">Proyectos</button> / <span id="tableroNombre"></span></h1>
+                    <div class="acciones">
+                        <button class="boton-borde" onclick="abrirIntegrantes()">Integrantes</button>
+                        <button class="boton-borde" onclick="abrirProyectoEditar()">Editar proyecto</button>
+                    </div>
+                </div>
+                <div id="tableroInfo" class="tablero-info"></div>
+                <div class="filtros">
+                    <label class="buscador">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+                        <input id="buscarTarea" placeholder="Buscar" oninput="dibujarTablero()">
+                    </label>
+                    <select id="filtroPersona" onchange="dibujarTablero()"></select>
+                    <select id="filtroPrioridad" onchange="dibujarTablero()">
+                        <option value="">Todas</option>
+                        <option value="urgente">Urgentes</option>
                     </select>
-                </label>
-                <label class="casilla"><input id="tareaUrgente" type="checkbox"> Urgente</label>
-                <button class="boton" type="submit">Crear tarea</button>
-            </form>
-        </section>
+                </div>
+                <div id="tablero" class="tablero"></div>
+            </section>
 
-        <!-- Este es el bloque de la lista de proyectos -->
-        <section class="columna-proyectos">
-            <h2>Proyectos</h2>
-            <div id="listaProyectos"></div>
-        </section>
-    </main>
+            <!-- Este es el bloque de las horas que registran los trabajadores desde la app -->
+            <section id="vistaHoras" hidden>
+                <div class="titulo-fila">
+                    <h1>Horas registradas</h1>
+                    <select id="filtroHorasPersona" onchange="dibujarHoras()"></select>
+                </div>
+                <p class="ayuda">Las horas que los trabajadores registran desde la app DeepSource Horas.</p>
+                <div class="horas-grilla">
+                    <div class="panel">
+                        <table class="tabla">
+                            <thead><tr><th>Quién</th><th>Proyecto</th><th>Tarea</th><th>Día</th><th>Tipo</th><th>Tiempo</th></tr></thead>
+                            <tbody id="ultimasHoras"></tbody>
+                        </table>
+                    </div>
+                    <div class="panel">
+                        <p class="etiqueta">Total por proyecto</p>
+                        <div id="totalesProyecto"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
 
-    <!-- Este es el bloque de las horas que registran los trabajadores desde la app -->
-    <section class="tarjeta horas">
-        <h2>Horas registradas</h2>
-        <p class="ayuda">Las últimas 20 horas que entraron desde la app y el total de cada proyecto.</p>
-        <div class="horas-tablas">
-            <table>
-                <thead>
-                    <tr><th>Quién</th><th>Proyecto</th><th>Tarea</th><th>Día</th><th>Tipo</th><th>Tiempo</th></tr>
-                </thead>
-                <tbody id="ultimasHoras"></tbody>
-            </table>
-            <table>
-                <thead>
-                    <tr><th>Proyecto</th><th>Total</th></tr>
-                </thead>
-                <tbody id="totalesProyecto"></tbody>
-            </table>
-        </div>
-    </section>
+        <footer class="pie">DeepSource Horas · Plataforma de prueba del Grupo 2 (DSY1105)</footer>
+    </div>
+</div>
 
-    <script src="app.js"></script>
+<!-- Este es el bloque de la ventana para las tareas, los proyectos y los integrantes -->
+<div id="fondoModal" class="fondo-modal" hidden onclick="cerrarSiEsFondo(event)">
+    <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<!-- Este es el bloque del aviso para errores y confirmaciones -->
+<div id="aviso" class="aviso" hidden></div>
+
+<script src="app.js?v=3"></script>
 </body>
 </html>
