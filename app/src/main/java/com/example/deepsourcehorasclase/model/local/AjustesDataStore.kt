@@ -18,6 +18,6 @@ suspend fun guardarModoOscuro(context: Context, activo: Boolean) {
     context.dataStore.edit { it[MODO_OSCURO] = activo }
 }
 
-//Este es el bloque que lee el modo oscuro
+//Este es el bloque que lee el modo oscuro: si nunca se cambió, la app parte en oscuro
 fun leerModoOscuro(context: Context): Flow<Boolean> =
-    context.dataStore.data.map { it[MODO_OSCURO] ?: false }
+    context.dataStore.data.map { it[MODO_OSCURO] ?: true }

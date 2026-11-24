@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 //Este es el bloque del botón Registrar animado
@@ -25,14 +24,17 @@ fun BotonRegistrar(
     guardando: Boolean,
     onClick: () -> Unit
 ) {
-    //Este es el bloque del color animado: gris si falta algo y morado si está listo
+    //Este es el bloque de los colores animados: apagado si falta algo y morado si está listo
     val color by animateColorAsState(
-        if (listo) MaterialTheme.colorScheme.primary else Color.Gray, label = "color"
+        if (listo) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest, label = "color"
+    )
+    val colorTexto by animateColorAsState(
+        if (listo) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant, label = "colorTexto"
     )
 
     //Este es el bloque del alto animado: el botón crece cuando está listo
     val alto by animateDpAsState(
-        if (listo) 60.dp else 48.dp, label = "alto"
+        if (listo) 56.dp else 48.dp, label = "alto"
     )
 
     Box(
@@ -47,12 +49,13 @@ fun BotonRegistrar(
         } else {
             Button(
                 onClick = onClick,
-                colors = ButtonDefaults.buttonColors(containerColor = color),
+                colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = colorTexto),
+                shape = MaterialTheme.shapes.small,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(alto)
             ) {
-                Text(texto)
+                Text(texto, style = MaterialTheme.typography.titleMedium)
             }
         }
     }

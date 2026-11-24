@@ -14,7 +14,7 @@ class AjustesViewModel(application: Application) : AndroidViewModel(application)
 
     //Este es el bloque del modo oscuro guardado en DataStore
     val modoOscuro = leerModoOscuro(application).stateIn(
-        viewModelScope, SharingStarted.WhileSubscribed(5000), false
+        viewModelScope, SharingStarted.WhileSubscribed(5000), true
     )
 
     //Este es el bloque que guarda el modo oscuro cuando se cambia el Switch

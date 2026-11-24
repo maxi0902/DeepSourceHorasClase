@@ -9,14 +9,18 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -64,15 +68,15 @@ fun ProyectosScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 24.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             //Este es el bloque del buscador por nombre o cliente
             OutlinedTextField(
                 value = estado.busqueda,
                 onValueChange = viewModel::onBusquedaChange,
-                label = { Text("Buscar por nombre o cliente") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                placeholder = { Text("Buscar por nombre o cliente") },
+                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -83,7 +87,10 @@ fun ProyectosScreen(
                     FilterChip(
                         selected = estado.filtro == codigo,
                         onClick = { viewModel.onFiltroChange(codigo) },
-                        label = { Text(texto) }
+                        label = { Text(texto) },
+                        leadingIcon = if (estado.filtro == codigo) {
+                            { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.padding(2.dp)) }
+                        } else null
                     )
                 }
             }
@@ -98,36 +105,48 @@ fun ProyectosScreen(
             } else if (proyectos.isEmpty()) {
                 Text("No tienes proyectos con este filtro.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    Text("Proyecto", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
-                    Text("Horas de esta semana", style = MaterialTheme.typography.labelMedium)
+                Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                    Text("Proyectos ", style = MaterialTheme.typography.titleMedium)
+                    Text("${proyectos.size}", style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    Text("Horas de esta semana", style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
 
-                //Este es el bloque de la lista de proyectos
+                //Este es el bloque de la lista de proyectos, separados por una línea fina
                 LazyColumn {
-                    items(proyectos, key = { it.id }) { proyecto ->
+                    itemsIndexed(proyectos, key = { _, proyecto -> proyecto.id }) { indice, proyecto ->
+                        if (indice > 0) {
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant,
+                                modifier = Modifier.padding(start = 28.dp))
+                        }
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { navController.navigate("detalle/${proyecto.id}") { launchSingleTop = true } }
-                                .padding(vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                                .padding(vertical = 14.dp),
+                            verticalAlignment = Alignment.Top
                         ) {
-                            MarcaProyecto(proyecto.color)
-                            Spacer(modifier = Modifier.width(12.dp))
+                            MarcaProyecto(proyecto.color, Modifier.padding(top = 6.dp))
+                            Spacer(modifier = Modifier.width(16.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(proyecto.nombre)
+                                Text(proyecto.nombre, style = MaterialTheme.typography.titleMedium)
                                 Text("${proyecto.cliente} · avance ${proyecto.avance}%",
-                                    style = MaterialTheme.typography.bodySmall,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                //Este es el bloque del aviso de ticket urgente: ícono y texto, no solo color
                                 if (proyecto.urgente) {
-                                    Text("⚠ Ticket urgente",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.error)
+                                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+                                        Icon(Icons.Outlined.WarningAmber, contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text("Ticket urgente", style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.error)
+                                    }
                                 }
                             }
                             val minutos = estado.horasSemana[proyecto.id] ?: 0
-                            Text(formatearHoras(minutos),
+                            Text(formatearHoras(minutos), style = MaterialTheme.typography.titleMedium,
                                 color = if (minutos > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }

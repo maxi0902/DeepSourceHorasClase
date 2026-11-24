@@ -2,8 +2,7 @@ package com.example.deepsourcehorasclase.view.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -19,13 +18,12 @@ fun colorDeProyecto(hex: String): Color {
     }
 }
 
-//Este es el bloque de la barrita de color que identifica a cada proyecto
+//Este es el bloque del cuadradito de color que identifica a cada proyecto
 @Composable
-fun MarcaProyecto(hex: String) {
+fun MarcaProyecto(hex: String, modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
-            .width(4.dp)
-            .height(32.dp)
+        modifier = modifier
+            .size(12.dp)
             .background(colorDeProyecto(hex), RoundedCornerShape(2.dp))
     )
 }

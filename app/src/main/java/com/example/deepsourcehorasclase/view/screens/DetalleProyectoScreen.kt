@@ -1,23 +1,30 @@
 package com.example.deepsourcehorasclase.view.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -36,10 +43,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.deepsourcehorasclase.model.Tarea
 import com.example.deepsourcehorasclase.model.Usuario
 import com.example.deepsourcehorasclase.model.formatearHoras
 import com.example.deepsourcehorasclase.model.textoEstadoTarea
 import com.example.deepsourcehorasclase.view.components.MensajeError
+import com.example.deepsourcehorasclase.view.theme.colorEstadoTarea
 import com.example.deepsourcehorasclase.viewmodel.HorasViewModel
 import com.example.deepsourcehorasclase.viewmodel.ProyectosViewModel
 
@@ -87,7 +96,7 @@ fun DetalleProyectoScreen(
                 title = { Text(proyecto?.nombre ?: "Proyecto") },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Volver")
                     }
                 }
             )
@@ -99,8 +108,6 @@ fun DetalleProyectoScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 24.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             //Este es el bloque de los estados: cargando o sin conexión
             if (proyecto == null && estado.error == null) {
@@ -115,84 +122,123 @@ fun DetalleProyectoScreen(
             }
             if (proyecto == null) return@Column
 
-            //Este es el bloque de los datos del proyecto
-            Dato("Cliente", proyecto.cliente)
-            Dato("Líder", estado.lider)
-            Dato("Entrega", proyecto.fechaFin.split("-").reversed().joinToString("/"))
-            Dato("Avance general", "${proyecto.avance}%")
-            if (proyecto.urgente) {
-                Text("Este proyecto tiene un ticket urgente abierto.", color = MaterialTheme.colorScheme.error)
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                //Este es el bloque de los datos del proyecto en dos columnas
+                Row {
+                    Dato("Cliente", proyecto.cliente, Modifier.weight(1f))
+                    Dato("Líder", estado.lider, Modifier.weight(1f))
+                }
+                Row {
+                    Dato("Entrega", proyecto.fechaFin.split("-").reversed().joinToString("/"), Modifier.weight(1f))
+                    Dato("Avance general", "${proyecto.avance}%", Modifier.weight(1f))
+                }
+
+                //Este es el bloque del aviso de ticket urgente
+                if (proyecto.urgente) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.small)
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Outlined.WarningAmber, contentDescription = null,
+                            tint = MaterialTheme.colorScheme.error)
+                        Spacer(modifier = Modifier.width(16.dp))
+                        Text("Este proyecto tiene un ticket urgente abierto.", style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+
+                //Este es el bloque de las horas de la semana en este proyecto
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Tus horas esta semana", style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    Text(formatearHoras(estado.horasSemana), style = MaterialTheme.typography.titleMedium)
+                }
             }
-            Dato("Tus horas esta semana", formatearHoras(estado.horasSemana))
 
             //Este es el bloque de las pestañas Mis tareas y Disponibles
-            TabRow(selectedTabIndex = pestana) {
+            TabRow(
+                selectedTabIndex = pestana,
+                containerColor = MaterialTheme.colorScheme.background,
+                modifier = Modifier.padding(top = 8.dp)
+            ) {
                 Tab(selected = pestana == 0, onClick = { pestana = 0 },
-                    text = { Text("Mis tareas ${estado.misTareas.size}") })
+                    selectedContentColor = MaterialTheme.colorScheme.onSurface,
+                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = { TituloPestana("Mis tareas", estado.misTareas.size) })
                 Tab(selected = pestana == 1, onClick = { pestana = 1 },
-                    text = { Text("Disponibles ${estado.disponibles.size}") })
+                    selectedContentColor = MaterialTheme.colorScheme.onSurface,
+                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = { TituloPestana("Disponibles", estado.disponibles.size) })
             }
 
-            if (pestana == 0) {
-                //Este es el bloque de Mis tareas: el botón + abre Registrar con la tarea ya elegida
-                if (estado.misTareas.isEmpty()) {
-                    Text("No tienes tareas en este proyecto.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                LazyColumn {
-                    items(estado.misTareas, key = { it.id }) { tarea ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(tarea.nombre)
-                                Text(
-                                    text = textoEstadoTarea(tarea.estado) + if (tarea.urgente) " · ⚠ Urgente" else "",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                if (pestana == 0) {
+                    //Este es el bloque de Mis tareas: el botón + abre Registrar con la tarea ya elegida
+                    if (estado.misTareas.isEmpty()) {
+                        Text("No tienes tareas en este proyecto.", color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(vertical = 16.dp))
+                    }
+                    LazyColumn {
+                        itemsIndexed(estado.misTareas, key = { _, tarea -> tarea.id }) { indice, tarea ->
+                            if (indice > 0) {
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             }
-                            Text(formatearHoras(estado.horasPorTarea[tarea.id] ?: 0))
-                            if (tarea.estado == "TODO" || tarea.estado == "DOING") {
-                                IconButton(onClick = {
-                                    horasViewModel.nuevoRegistro(usuario.id, proyectoId, tarea.id)
-                                    navController.navigate("registro") { launchSingleTop = true }
-                                }) {
-                                    Icon(Icons.Default.Add, contentDescription = "Registrar horas en ${tarea.nombre}")
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                FilaTarea(tarea, Modifier.weight(1f))
+                                Text(formatearHoras(estado.horasPorTarea[tarea.id] ?: 0),
+                                    style = MaterialTheme.typography.titleMedium)
+                                if (tarea.estado == "TODO" || tarea.estado == "DOING") {
+                                    IconButton(onClick = {
+                                        horasViewModel.nuevoRegistro(usuario.id, proyectoId, tarea.id)
+                                        navController.navigate("registro") { launchSingleTop = true }
+                                    }) {
+                                        Icon(Icons.Outlined.Add, contentDescription = "Registrar horas en ${tarea.nombre}",
+                                            tint = MaterialTheme.colorScheme.primary)
+                                    }
+                                } else {
+                                    Spacer(modifier = Modifier.width(48.dp))
                                 }
                             }
                         }
                     }
-                }
-            } else {
-                //Este es el bloque de Disponibles: el botón Tomar asigna la tarea en ms-proyectos
-                Text("Al tomar una tarea también quedas asignado en la plataforma web.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (estado.disponibles.isEmpty()) {
-                    Text("No hay tareas disponibles.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                LazyColumn {
-                    items(estado.disponibles, key = { it.id }) { tarea ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(tarea.nombre)
-                                Text(textoEstadoTarea(tarea.estado),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    //Este es el bloque de Disponibles: el botón Tomar asigna la tarea en ms-proyectos
+                    Text("Al tomar una tarea también quedas asignado en la plataforma web.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = 12.dp))
+                    if (estado.disponibles.isEmpty()) {
+                        Text("No hay tareas disponibles.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    LazyColumn {
+                        itemsIndexed(estado.disponibles, key = { _, tarea -> tarea.id }) { indice, tarea ->
+                            if (indice > 0) {
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             }
-                            Button(
-                                onClick = { viewModel.tomarTarea(tarea.id, usuario.id) },
-                                enabled = !estado.tomando
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text("Tomar")
+                                FilaTarea(tarea, Modifier.weight(1f))
+                                OutlinedButton(
+                                    onClick = { viewModel.tomarTarea(tarea.id, usuario.id) },
+                                    enabled = !estado.tomando,
+                                    shape = MaterialTheme.shapes.small
+                                ) {
+                                    Text("Tomar")
+                                }
                             }
                         }
                     }
@@ -202,11 +248,41 @@ fun DetalleProyectoScreen(
     }
 }
 
-//Este es el bloque de una fila de dato: el nombre a la izquierda y el valor a la derecha
+//Este es el bloque de un dato del proyecto: el nombre arriba en gris y el valor abajo
 @Composable
-fun Dato(nombre: String, valor: String) {
-    Row(modifier = Modifier.fillMaxWidth()) {
-        Text(nombre, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-        Text(valor)
+fun Dato(nombre: String, valor: String, modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(nombre, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(valor, style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+//Este es el bloque del título de cada pestaña con la cantidad en gris
+@Composable
+fun TituloPestana(texto: String, cantidad: Int) {
+    Row {
+        Text(texto, style = MaterialTheme.typography.titleMedium)
+        Text("  $cantidad", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.outline)
+    }
+}
+
+//Este es el bloque del nombre de la tarea con su estado (punto de color) y si es urgente
+@Composable
+fun FilaTarea(tarea: Tarea, modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(tarea.nombre, style = MaterialTheme.typography.titleMedium)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+            Box(modifier = Modifier.size(8.dp).background(colorEstadoTarea(tarea.estado), CircleShape))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(textoEstadoTarea(tarea.estado), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (tarea.urgente) {
+                Spacer(modifier = Modifier.width(12.dp))
+                Icon(Icons.Outlined.WarningAmber, contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Urgente", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+            }
+        }
     }
 }

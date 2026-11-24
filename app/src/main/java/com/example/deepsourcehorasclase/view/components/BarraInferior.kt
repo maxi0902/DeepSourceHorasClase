@@ -1,12 +1,15 @@
 package com.example.deepsourcehorasclase.view.components
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Face
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
@@ -21,28 +24,33 @@ data class Pestana(val ruta: String, val texto: String, val icono: ImageVector)
 @Composable
 fun BarraInferior(navController: NavController, rutaActual: String, esLider: Boolean) {
     val pestanas = mutableListOf(
-        Pestana("hoy", "Hoy", Icons.Default.Home),
-        Pestana("proyectos", "Proyectos", Icons.Default.List),
-        Pestana("semana", "Semana", Icons.Default.DateRange)
+        Pestana("hoy", "Hoy", Icons.Outlined.CalendarToday),
+        Pestana("proyectos", "Proyectos", Icons.Outlined.Folder),
+        Pestana("semana", "Semana", Icons.Outlined.BarChart)
     )
     if (esLider) {
-        pestanas.add(Pestana("equipo", "Equipo", Icons.Default.Face))
+        pestanas.add(Pestana("equipo", "Equipo", Icons.Outlined.Groups))
     }
-    pestanas.add(Pestana("perfil", "Perfil", Icons.Default.Person))
+    pestanas.add(Pestana("perfil", "Perfil", Icons.Outlined.Person))
 
-    NavigationBar {
-        for (pestana in pestanas) {
-            NavigationBarItem(
-                selected = rutaActual == pestana.ruta,
-                onClick = {
-                    navController.navigate(pestana.ruta) {
-                        popUpTo("hoy")
-                        launchSingleTop = true
-                    }
-                },
-                label = { Text(pestana.texto) },
-                icon = { Icon(imageVector = pestana.icono, contentDescription = null) }
-            )
+    Column {
+        //Este es el bloque de la línea fina que separa la barra del contenido
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+            for (pestana in pestanas) {
+                NavigationBarItem(
+                    selected = rutaActual == pestana.ruta,
+                    onClick = {
+                        navController.navigate(pestana.ruta) {
+                            popUpTo("hoy")
+                            launchSingleTop = true
+                        }
+                    },
+                    label = { Text(pestana.texto) },
+                    icon = { Icon(imageVector = pestana.icono, contentDescription = null) }
+                )
+            }
         }
     }
 }

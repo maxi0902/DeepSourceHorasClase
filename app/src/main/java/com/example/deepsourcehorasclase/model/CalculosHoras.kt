@@ -220,3 +220,11 @@ fun fechaDesdeMillis(millis: Long): String =
 //Este es el bloque que convierte una fecha en los milisegundos que usa el calendario
 fun millisDesdeFecha(fecha: String): Long =
     LocalDate.parse(fecha).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+
+//Este es el bloque de la fecha corta del título de Hoy, por ejemplo "mar 24 nov"
+fun fechaCorta(fecha: String): String {
+    val dias = listOf("lun", "mar", "mié", "jue", "vie", "sáb", "dom")
+    val meses = listOf("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+    val dia = LocalDate.parse(fecha)
+    return "${dias[dia.dayOfWeek.value - 1]} ${dia.dayOfMonth} ${meses[dia.monthValue - 1]}"
+}
