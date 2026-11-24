@@ -108,7 +108,7 @@ Las horas de prueba son de los últimos 10 días hábiles, contados desde el dí
 
 | Dónde | Pruebas | Qué revisan |
 |---|---|---|
-| App | 44 | Login (repositorio con la API simulada), registros, proyectos, feriados (Room primero, la API después), el CSV y todos los cálculos y validaciones |
+| App | 45 | Login (repositorio con la API simulada), registros, proyectos, feriados (Room primero, la API después), el CSV y todos los cálculos y validaciones |
 | ms-usuarios | 3 | Login con BCrypt: correcto, clave mala y correo que no existe |
 | ms-proyectos | 11 | Tomar tareas (409 si ya tienen dueño), no borrar lo que tiene horas, liberar tareas, filtros, crear y corregir registros |
 
