@@ -30,12 +30,12 @@ data class EquipoUiState(
     val filas: List<FilaEquipo> = emptyList()
 )
 
-//Este es el bloque del ViewModel de Equipo (solo lo usa el líder)
-class EquipoViewModel(application: Application) : AndroidViewModel(application) {
+//Este es el bloque del ViewModel de Equipo (solo lo usa el líder; open para poder probarlo, como en la guía 15)
+open class EquipoViewModel(application: Application) : AndroidViewModel(application) {
 
-    //Este es el bloque de los repositorios: personas de ms-usuarios y horas de ms-proyectos
-    private val usuarioRepository = UsuarioRepository()
-    private val registroRepository = RegistroRepository()
+    //Este es el bloque de los repositorios: personas de ms-usuarios y horas de ms-proyectos (las pruebas los cambian)
+    protected open val usuarioRepository = UsuarioRepository()
+    protected open val registroRepository = RegistroRepository()
 
     private val _equipo = MutableStateFlow(EquipoUiState())
     val equipo: StateFlow<EquipoUiState> = _equipo

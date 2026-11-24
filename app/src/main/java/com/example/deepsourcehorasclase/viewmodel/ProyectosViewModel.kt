@@ -18,13 +18,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 
-//Este es el bloque del ViewModel de Proyectos y del Detalle del proyecto
-class ProyectosViewModel(application: Application) : AndroidViewModel(application) {
+//Este es el bloque del ViewModel de Proyectos y del Detalle del proyecto (open para poder probarlo, como en la guía 15)
+open class ProyectosViewModel(application: Application) : AndroidViewModel(application) {
 
-    //Este es el bloque de los repositorios
-    private val proyectoRepository = ProyectoRepository()
-    private val registroRepository = RegistroRepository()
-    private val usuarioRepository = UsuarioRepository()
+    //Este es el bloque de los repositorios (las pruebas los cambian por unos con la API simulada)
+    protected open val proyectoRepository = ProyectoRepository()
+    protected open val registroRepository = RegistroRepository()
+    protected open val usuarioRepository = UsuarioRepository()
 
     //Este es el bloque del estado de la lista de proyectos
     private val _lista = MutableStateFlow(ProyectosUiState())

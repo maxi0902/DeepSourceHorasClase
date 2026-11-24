@@ -24,13 +24,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-//Este es el bloque del ViewModel compartido por Hoy y Registrar horas
-class HorasViewModel(application: Application) : AndroidViewModel(application) {
+//Este es el bloque del ViewModel compartido por Hoy y Registrar horas (open para poder probarlo, como en la guía 15)
+open class HorasViewModel(application: Application) : AndroidViewModel(application) {
 
-    //Este es el bloque de los repositorios: dos microservicios y los feriados
-    private val registroRepository = RegistroRepository()
-    private val proyectoRepository = ProyectoRepository()
-    private val feriadoRepository = FeriadoRepository(AppDatabase.get(application).feriadoDao())
+    //Este es el bloque de los repositorios: dos microservicios y los feriados (las pruebas los cambian por unos con la API simulada)
+    protected open val registroRepository = RegistroRepository()
+    protected open val proyectoRepository = ProyectoRepository()
+    protected open val feriadoRepository: FeriadoRepository by lazy { FeriadoRepository(AppDatabase.get(application).feriadoDao()) }
 
     //Este es el bloque del estado de la pantalla Hoy
     private val _hoy = MutableStateFlow(HoyUiState())
