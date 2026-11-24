@@ -81,7 +81,7 @@ Las horas de prueba son de los últimos 10 días hábiles, contados desde el dí
 - **Detalle del proyecto**: datos, Mis tareas (con + para registrar) y Disponibles (botón Tomar).
 - **Semana**: total, horas esperadas sin los feriados, gráfico de lunes a domingo, detalle del día y tabla por proyecto.
 - **Equipo** (solo el líder): quién registró hoy y las horas de la semana de cada integrante.
-- **Perfil**: foto con cámara o galería, modo oscuro y cerrar sesión.
+- **Perfil**: foto con cámara o galería, modo oscuro (la app parte en oscuro y aquí se apaga) y cerrar sesión.
 
 ## Cómo está ordenado el código
 
