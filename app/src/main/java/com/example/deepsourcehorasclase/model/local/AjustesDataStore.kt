@@ -21,3 +21,15 @@ suspend fun guardarModoOscuro(context: Context, activo: Boolean) {
 //Este es el bloque que lee el modo oscuro: si nunca se cambió, la app parte en oscuro
 fun leerModoOscuro(context: Context): Flow<Boolean> =
     context.dataStore.data.map { it[MODO_OSCURO] ?: true }
+
+//Este es el bloque de la clave del recordatorio diario
+private val RECORDATORIO = booleanPreferencesKey("recordatorio")
+
+//Este es el bloque que guarda si el recordatorio está prendido
+suspend fun guardarRecordatorio(context: Context, activo: Boolean) {
+    context.dataStore.edit { it[RECORDATORIO] = activo }
+}
+
+//Este es el bloque que lee el recordatorio: parte apagado
+fun leerRecordatorio(context: Context): Flow<Boolean> =
+    context.dataStore.data.map { it[RECORDATORIO] ?: false }

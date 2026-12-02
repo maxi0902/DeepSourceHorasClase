@@ -81,7 +81,7 @@ Las horas de prueba son de los últimos 10 días hábiles, contados desde el dí
 - **Detalle del proyecto**: datos, Mis tareas (con + para registrar) y Disponibles (botón Tomar).
 - **Semana**: total, horas esperadas sin los feriados, gráfico de lunes a domingo, detalle del día y tabla por proyecto.
 - **Equipo** (solo el líder): quién registró hoy y las horas de la semana de cada integrante.
-- **Perfil**: foto con cámara o galería, modo oscuro (la app parte en oscuro y aquí se apaga) y cerrar sesión.
+- **Perfil**: foto con cámara o galería, modo oscuro (la app parte en oscuro y aquí se apaga), recordatorio de las 18:00 (una notificación si te faltan horas, con el botón Probar ahora) y cerrar sesión.
 
 ## Cómo está ordenado el código
 
@@ -92,6 +92,7 @@ Las horas de prueba son de los últimos 10 días hábiles, contados desde el dí
   - `remote/`: Retrofit (`ApiUsuarios`, `ApiProyectos`, `ApiFeriados`, `RetrofitInstance`).
   - `local/`: Room (feriados) y DataStore (modo oscuro y sesión).
   - `repository/`: un repositorio por tema.
+  - `notificacion/`: el recordatorio de las 18:00 (canal, notificación y trabajo de WorkManager).
 - `viewmodel/`: un ViewModel por pantalla, con su estado en StateFlow.
 - `view/`: `screens`, `components`, `navigation` y `theme`.
 
@@ -109,7 +110,7 @@ Las horas de prueba son de los últimos 10 días hábiles, contados desde el dí
 
 | Dónde | Pruebas | Qué revisan |
 |---|---|---|
-| App | 86 | Repositorios con la API simulada (login, registros, proyectos, feriados con Room primero), los ViewModel (Login, Hoy y Registrar, Proyectos y Detalle, Semana, Equipo y Perfil, como PostViewModelTest de la guía 15), el CSV y todos los cálculos y validaciones |
+| App | 90 | Repositorios con la API simulada (login, registros, proyectos, feriados con Room primero), los ViewModel (Login, Hoy y Registrar, Proyectos y Detalle, Semana, Equipo y Perfil, como PostViewModelTest de la guía 15), el CSV, el texto y la hora del recordatorio, y todos los cálculos y validaciones |
 | ms-usuarios | 3 | Login con BCrypt: correcto, clave mala y correo que no existe |
 | ms-proyectos | 11 | Tomar tareas (409 si ya tienen dueño), no borrar lo que tiene horas, liberar tareas, filtros, crear y corregir registros |
 
@@ -149,6 +150,7 @@ Tiene que decir `CN=Grupo 2, OU=DSY1105, O=Duoc UC`. `apksigner` está en `Andro
 |---|---|
 | Material 3, formularios validados, navegación y estado | Todas las pantallas (`view/`, `viewmodel/`) |
 | Almacenamiento local | Room (`model/local/AppDatabase`, feriados) y DataStore (`AjustesDataStore`, `SesionDataStore`) |
+| Recursos nativos | Cámara y galería en Perfil (permiso CAMERA), recordatorio con notificación (permiso POST_NOTIFICATIONS y WorkManager) y compartir el CSV de Semana |
 | Consumo de API externa | `model/remote/ApiFeriados` + `FeriadoRepository` (date.nager.at) |
 | Microservicios en Spring Boot | `backend/ms-usuarios` y `backend/ms-proyectos` |
 | Persistencia remota desde la app | Registrar (POST), Corregir (PUT), Borrar (DELETE) y Tomar tarea (PUT) |

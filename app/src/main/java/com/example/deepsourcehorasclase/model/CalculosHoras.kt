@@ -2,8 +2,10 @@ package com.example.deepsourcehorasclase.model
 
 import com.example.deepsourcehorasclase.viewmodel.RegistroErrores
 import java.time.DayOfWeek
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.ZoneOffset
 
 //Este es el bloque que suma las horas y los minutos escritos en el formulario
@@ -227,4 +229,27 @@ fun fechaCorta(fecha: String): String {
     val meses = listOf("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
     val dia = LocalDate.parse(fecha)
     return "${dias[dia.dayOfWeek.value - 1]} ${dia.dayOfMonth} ${meses[dia.monthValue - 1]}"
+}
+
+//Este es el bloque del texto del recordatorio: cuánto falta para la jornada, o null si ya está completa
+fun textoRecordatorio(minutosHoy: Int, jornadaMinutos: Int = 540): String? {
+    if (minutosHoy >= jornadaMinutos) {
+        return null
+    }
+    return "Te faltan ${formatearHoras(jornadaMinutos - minutosHoy)} para completar la jornada"
+}
+
+//Este es el bloque que dice si un día es hábil: de lunes a viernes y sin feriado
+fun esDiaHabil(fecha: String, feriados: List<String>): Boolean {
+    val diaSemana = LocalDate.parse(fecha).dayOfWeek
+    return diaSemana != DayOfWeek.SATURDAY && diaSemana != DayOfWeek.SUNDAY && fecha !in feriados
+}
+
+//Este es el bloque de los minutos que faltan para la próxima vez que el reloj marque esa hora (si ya pasó, cuenta hasta mañana)
+fun minutosHasta(hora: Int, minuto: Int, ahora: LocalDateTime): Long {
+    var proxima = ahora.toLocalDate().atTime(hora, minuto)
+    if (!proxima.isAfter(ahora)) {
+        proxima = proxima.plusDays(1)
+    }
+    return Duration.between(ahora, proxima).toMinutes()
 }

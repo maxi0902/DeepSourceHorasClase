@@ -28,8 +28,12 @@ import com.example.deepsourcehorasclase.model.textoFaltan
 import com.example.deepsourcehorasclase.model.textoTipoHora
 import com.example.deepsourcehorasclase.model.totalMinutos
 import com.example.deepsourcehorasclase.model.validarRegistro
+import com.example.deepsourcehorasclase.model.textoRecordatorio
+import com.example.deepsourcehorasclase.model.esDiaHabil
+import com.example.deepsourcehorasclase.model.minutosHasta
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
+import java.time.LocalDateTime
 
 //Este es el bloque que arma un registro de prueba
 fun r(minutos: Int, fecha: String = "2026-11-23", proyectoId: Int = 1) =
@@ -195,5 +199,27 @@ class CalculosHorasTest : StringSpec({
     "fecha corta para el título de Hoy" {
         fechaCorta("2026-11-24") shouldBe "mar 24 nov"
         fechaCorta("2026-11-30") shouldBe "lun 30 nov"
+    }
+
+    "textoRecordatorio dice cuánto falta para completar la jornada" {
+        textoRecordatorio(330) shouldBe "Te faltan 3h 30m para completar la jornada"
+        textoRecordatorio(0) shouldBe "Te faltan 9h 00m para completar la jornada"
+    }
+
+    "textoRecordatorio no avisa si la jornada está completa" {
+        textoRecordatorio(540) shouldBe null
+        textoRecordatorio(600) shouldBe null
+    }
+
+    "esDiaHabil descarta los fines de semana y los feriados" {
+        esDiaHabil("2026-12-07", emptyList()) shouldBe true
+        esDiaHabil("2026-12-12", emptyList()) shouldBe false
+        esDiaHabil("2026-12-08", listOf("2026-12-08")) shouldBe false
+    }
+
+    "minutosHasta cuenta hasta la próxima vez que el reloj marque esa hora" {
+        minutosHasta(18, 0, LocalDateTime.of(2026, 12, 7, 17, 30)) shouldBe 30L
+        minutosHasta(18, 0, LocalDateTime.of(2026, 12, 7, 18, 0)) shouldBe 1440L
+        minutosHasta(18, 0, LocalDateTime.of(2026, 12, 7, 20, 0)) shouldBe 1320L
     }
 })

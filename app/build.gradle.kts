@@ -78,6 +78,9 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
 
+    //Este es el bloque de WorkManager para el recordatorio diario de las 18:00
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
+
     //Este es el bloque de las pruebas unitarias con Kotest y MockK (guía 15)
     testImplementation("io.kotest:kotest-runner-junit5:6.2.5")
     testImplementation("io.kotest:kotest-assertions-core:6.2.5")
