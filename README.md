@@ -120,7 +120,7 @@ El APK firmado está en **`entregables/DeepSourceHoras-firmado.apk`**.
 
 **Para qué sirve firmarlo.** Android solo instala apps firmadas, y la firma prueba quién hizo la app. Para publicar o actualizar la app siempre hay que usar la misma llave.
 
-**La llave.** Está en `firma/deepsource-horas.jks`, con el alias `deepsource` (las contraseñas están en el `signingConfigs` de `app/build.gradle.kts`). Este repositorio es privado y la llave está aquí para que todo el grupo pueda generar el APK. En una app real, la llave y sus contraseñas **nunca** se suben a GitHub, y si se pierde la llave ya no se puede actualizar la app en Play Store.
+**La llave.** Está en `firma/deepsource-horas.jks`, con el alias `deepsource` (las contraseñas están en el `signingConfigs` de `app/build.gradle.kts`). La llave está aquí para que todo el grupo pueda generar el APK. En una app real, la llave y sus contraseñas **nunca** se suben a GitHub, y si se pierde la llave ya no se puede actualizar la app en Play Store.
 
 **Forma 1: el asistente de Android Studio.**
 1. Build → Generate Signed App Bundle or APK → **APK** → Next.
