@@ -1,6 +1,7 @@
 package com.example.deepsourcehorasclase.view.screens
 
 import android.Manifest
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -14,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.CameraAlt
@@ -28,6 +31,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -59,6 +63,7 @@ fun PerfilScreen(
     val foto by viewModel.foto.collectAsState()
     val mostrarMensaje by viewModel.mostrarMensaje.collectAsState()
     val modoOscuro by ajustesViewModel.modoOscuro.collectAsState()
+    val recordatorio by ajustesViewModel.recordatorio.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -83,6 +88,17 @@ fun PerfilScreen(
         }
     }
 
+    //Este es el bloque que pide el permiso de notificaciones y, si lo dan, prende el recordatorio
+    val lanzadorNotificaciones = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
+        if (concedido) {
+            ajustesViewModel.cambiarRecordatorio(true)
+        } else {
+            scope.launch {
+                snackbarHostState.showSnackbar("Sin el permiso de notificaciones no te podemos avisar")
+            }
+        }
+    }
+
     Scaffold(
         topBar = { TopAppBar(title = { Text("Perfil") }) },
         bottomBar = { BarraInferior(navController, "perfil", usuario?.perfil == "LEADER") },
@@ -94,6 +110,7 @@ fun PerfilScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp)
+                .verticalScroll(rememberScrollState())
         ) {
             //Este es el bloque de la foto y los datos de quien inició sesión
             usuario?.let {
@@ -162,6 +179,42 @@ fun PerfilScreen(
                     checked = modoOscuro,
                     onCheckedChange = { ajustesViewModel.cambiarModoOscuro(it) }
                 )
+            }
+
+            //Este es el bloque del recordatorio de las 18:00: en Android 13 o más primero pide el permiso
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Recordatorio a las 18:00", style = MaterialTheme.typography.bodyLarge)
+                    Text(if (recordatorio) "Te avisa si te faltan horas" else "Desactivado", style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(
+                    checked = recordatorio,
+                    onCheckedChange = { activo ->
+                        if (activo && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            lanzadorNotificaciones.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        } else {
+                            ajustesViewModel.cambiarRecordatorio(activo)
+                        }
+                    }
+                )
+            }
+
+            //Este es el bloque del botón para ver el recordatorio sin esperar a las 18:00
+            if (recordatorio) {
+                TextButton(onClick = {
+                    ajustesViewModel.probarAhora()
+                    scope.launch {
+                        snackbarHostState.showSnackbar("Revisa la barra de notificaciones")
+                    }
+                }) {
+                    Text("Probar ahora")
+                }
             }
 
             //Este es el bloque del botón Cerrar sesión: borra la sesión y vuelve al Login

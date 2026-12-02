@@ -8,6 +8,9 @@
     <!-- Este es el bloque del permiso de internet para los microservicios y la API de feriados -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Este es el bloque del permiso de notificaciones para el recordatorio (se pide en pantalla desde Android 13) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
