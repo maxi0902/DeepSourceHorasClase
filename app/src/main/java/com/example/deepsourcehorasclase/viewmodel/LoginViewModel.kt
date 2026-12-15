@@ -35,6 +35,10 @@ open class LoginViewModel(application: Application) : AndroidViewModel(applicati
     private val _loginExitoso = MutableStateFlow(false)
     val loginExitoso: StateFlow<Boolean> = _loginExitoso.asStateFlow()
 
+    //Este es el bloque de la primera pantalla según el rol de quien entró (Hoy, o Usuarios si es administrador)
+    private val _rutaInicio = MutableStateFlow("hoy")
+    val rutaInicio: StateFlow<String> = _rutaInicio.asStateFlow()
+
     //Este es el bloque de los errores de cada campo
     private val _emailError = MutableStateFlow<String?>(null)
     val emailError: StateFlow<String?> = _emailError.asStateFlow()
@@ -69,6 +73,7 @@ open class LoginViewModel(application: Application) : AndroidViewModel(applicati
             when(val result = repository.login(email.value, password.value)){
                 is LoginResult.Success -> {
                     guardarEnSesion(result.usuario)
+                    _rutaInicio.value = result.usuario.rol.rutaInicio()
                     _loginMessage.value = "Ingreso correcto"
                     _loginExitoso.value = true
                 }

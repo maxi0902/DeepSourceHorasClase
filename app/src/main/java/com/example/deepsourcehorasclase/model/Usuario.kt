@@ -8,4 +8,7 @@ data class Usuario(
     val perfil: String,
     val cargo: String,
     val liderId: Int?
-)
+) {
+    //Este es el bloque que convierte el texto del perfil en su objeto Rol (Practicante, Trabajador, Líder o Administrador)
+    val rol: Rol get() = Rol.desde(perfil)
+}

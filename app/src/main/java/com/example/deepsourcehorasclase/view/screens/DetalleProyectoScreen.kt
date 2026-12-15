@@ -232,12 +232,18 @@ fun DetalleProyectoScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 FilaTarea(tarea, Modifier.weight(1f))
-                                OutlinedButton(
-                                    onClick = { viewModel.tomarTarea(tarea.id, usuario.id) },
-                                    enabled = !estado.tomando,
-                                    shape = MaterialTheme.shapes.small
-                                ) {
-                                    Text("Tomar")
+                                //Este es el bloque del permiso del rol: el practicante no puede tomar tareas
+                                if (usuario.rol.puedeTomarTareas) {
+                                    OutlinedButton(
+                                        onClick = { viewModel.tomarTarea(tarea.id, usuario.id) },
+                                        enabled = !estado.tomando,
+                                        shape = MaterialTheme.shapes.small
+                                    ) {
+                                        Text("Tomar")
+                                    }
+                                } else {
+                                    Text("Pídesela a tu líder", style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         }

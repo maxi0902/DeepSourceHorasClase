@@ -2,6 +2,7 @@ package com.example.deepsourcehorasclase.view.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.Folder
@@ -16,22 +17,25 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavController
+import com.example.deepsourcehorasclase.model.Rol
 
 //Este es el bloque de cada pestaña: su ruta, su texto y su ícono
 data class Pestana(val ruta: String, val texto: String, val icono: ImageVector)
 
-//Este es el bloque de la barra inferior; la pestaña Equipo solo la ve el líder
+//Este es el bloque de todas las pestañas que existen
+private val todasLasPestanas = mapOf(
+    "hoy" to Pestana("hoy", "Hoy", Icons.Outlined.CalendarToday),
+    "proyectos" to Pestana("proyectos", "Proyectos", Icons.Outlined.Folder),
+    "semana" to Pestana("semana", "Semana", Icons.Outlined.BarChart),
+    "equipo" to Pestana("equipo", "Equipo", Icons.Outlined.Groups),
+    "usuarios" to Pestana("usuarios", "Usuarios", Icons.Outlined.AdminPanelSettings),
+    "perfil" to Pestana("perfil", "Perfil", Icons.Outlined.Person)
+)
+
+//Este es el bloque de la barra inferior: cada rol dice qué pestañas ve (polimorfismo de Rol.pestanas())
 @Composable
-fun BarraInferior(navController: NavController, rutaActual: String, esLider: Boolean) {
-    val pestanas = mutableListOf(
-        Pestana("hoy", "Hoy", Icons.Outlined.CalendarToday),
-        Pestana("proyectos", "Proyectos", Icons.Outlined.Folder),
-        Pestana("semana", "Semana", Icons.Outlined.BarChart)
-    )
-    if (esLider) {
-        pestanas.add(Pestana("equipo", "Equipo", Icons.Outlined.Groups))
-    }
-    pestanas.add(Pestana("perfil", "Perfil", Icons.Outlined.Person))
+fun BarraInferior(navController: NavController, rutaActual: String, rol: Rol) {
+    val pestanas = rol.pestanas().mapNotNull { todasLasPestanas[it] }
 
     Column {
         //Este es el bloque de la línea fina que separa la barra del contenido
@@ -43,7 +47,7 @@ fun BarraInferior(navController: NavController, rutaActual: String, esLider: Boo
                     selected = rutaActual == pestana.ruta,
                     onClick = {
                         navController.navigate(pestana.ruta) {
-                            popUpTo("hoy")
+                            popUpTo(rol.rutaInicio())
                             launchSingleTop = true
                         }
                     },

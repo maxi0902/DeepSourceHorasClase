@@ -90,6 +90,27 @@ class LoginViewModelTest : StringSpec({
         }
     }
 
+    "el administrador entra directo a Usuarios y los demás a Hoy" {
+        val pedro = Usuario(8, "Pedro Soto", "pedro.soto@deepsource.cl", "ADMIN", "Administrador", null)
+        val api = mockk<ApiUsuarios>()
+        coEvery { api.login(LoginRequest("pedro.soto@deepsource.cl", "horas123")) } returns pedro
+        coEvery { api.login(LoginRequest("luis.gomez@deepsource.cl", "horas123")) } returns luis
+
+        runTest {
+            val admin = crearViewModel(api)
+            admin.onEmailChange("pedro.soto@deepsource.cl")
+            admin.onPasswordChange("horas123")
+            admin.onLoginClick()
+            admin.rutaInicio.value shouldBe "usuarios"
+
+            val dev = crearViewModel(api)
+            dev.onEmailChange("luis.gomez@deepsource.cl")
+            dev.onPasswordChange("horas123")
+            dev.onLoginClick()
+            dev.rutaInicio.value shouldBe "hoy"
+        }
+    }
+
     "clave incorrecta muestra el error y no deja entrar" {
         val api = mockk<ApiUsuarios>()
         coEvery { api.login(any()) } throws HttpException(Response.error<Usuario>(401, "".toResponseBody()))
