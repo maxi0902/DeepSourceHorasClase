@@ -7,12 +7,12 @@ DSY1105 Desarrollo de Aplicaciones Móviles · Grupo 2 · Socio formador: DeepSo
 
 | Integrante | Tema a cargo |
 |---|---|
-| Cony | Entorno de desarrollo y cómo levantar el proyecto |
-| Camila | La app funcionando y el APK firmado |
-| Tomás | Arquitectura MVVM y microservicio ms-usuarios |
-| Maxi ([@maxi0902](https://github.com/maxi0902)) | Microservicio ms-proyectos: tablas, endpoints y reglas |
-| Rodrigo | Consumo de los microservicios en tiempo real y API externa |
-| José | Persistencia remota y pruebas unitarias |
+| Constanza Sarmiento | Entorno de desarrollo y cómo levantar el proyecto |
+| Camila Cornejo | La app funcionando y el APK firmado |
+| Tomás Sebach | Arquitectura MVVM y microservicio ms-usuarios |
+| Maximiliano Morales ([@maxi0902](https://github.com/maxi0902)) | Microservicio ms-proyectos: tablas, endpoints y reglas |
+| Rodrigo Valdivia | Consumo de los microservicios en tiempo real y API externa |
+| José Salas | Persistencia remota y pruebas unitarias |
 
 El trabajo se organizó en ramas `feature/...` que se unen a `desarrollo` y luego a `main` (ver el historial de ramas del repositorio).
 
