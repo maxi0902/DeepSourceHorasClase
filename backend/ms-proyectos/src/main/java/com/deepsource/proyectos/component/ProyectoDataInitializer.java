@@ -42,7 +42,7 @@ public class ProyectoDataInitializer implements CommandLineRunner {
             crearIntegrantes();
             crearTareas();
             crearRegistros();
-            System.out.println("Datos de prueba: 7 proyectos, 27 tareas y registros de las últimas 2 semanas");
+            System.out.println("Datos de prueba: 7 proyectos, 29 tareas y registros de las últimas 2 semanas");
         }
     }
 
@@ -64,7 +64,8 @@ public class ProyectoDataInitializer implements CommandLineRunner {
             {1, 3}, {2, 3},
             {1, 4}, {3, 4},
             {2, 5}, {4, 5}, {5, 5},
-            {3, 6}, {4, 6}
+            {3, 6}, {4, 6},
+            {1, 7}, {4, 7}
         };
         for (int[] fila : filas) {
             proyectoUsuarioRepository.save(new ProyectoUsuario(null, fila[0], fila[1]));
@@ -100,6 +101,8 @@ public class ProyectoDataInitializer implements CommandLineRunner {
         tarea(3, "Configurar alertas en Grafana", "DOING", false, 6);
         tarea(4, "Actualizar wiki interna", "TODO", false, null);
         tarea(5, "Revisar logs de errores", "BACKLOG", false, null);
+        tarea(1, "Pruebas manuales del login", "TODO", false, 7);
+        tarea(4, "Ordenar la documentación", "TODO", false, 7);
     }
 
     private void tarea(Integer proyectoId, String nombre, String estado, boolean urgente, Integer usuarioId) {

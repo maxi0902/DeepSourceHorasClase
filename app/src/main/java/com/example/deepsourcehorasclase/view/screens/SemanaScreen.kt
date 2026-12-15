@@ -96,7 +96,7 @@ fun SemanaScreen(
                 }
             )
         },
-        bottomBar = { BarraInferior(navController, "semana", usuario.perfil == "LEADER") }
+        bottomBar = { BarraInferior(navController, "semana", usuario.rol) }
     ) { innerPadding ->
 
         Column(

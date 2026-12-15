@@ -61,7 +61,7 @@ fun ProyectosScreen(
 
     Scaffold(
         topBar = { TopAppBar(title = { Text("Proyectos") }) },
-        bottomBar = { BarraInferior(navController, "proyectos", usuario.perfil == "LEADER") }
+        bottomBar = { BarraInferior(navController, "proyectos", usuario.rol) }
     ) { innerPadding ->
 
         Column(

@@ -32,5 +32,16 @@ public class UsuarioDataInitializer implements CommandLineRunner {
 
             System.out.println("Datos de prueba: 6 usuarios creados con la clave horas123");
         }
+
+        //Este es el bloque de los roles que se agregaron después: se crean aunque la base ya exista
+        crearSiNoExiste("Sofía Rojas", "sofia.rojas@deepsource.cl", Usuario.PRACTICANTE, "Practicante", 2);
+        crearSiNoExiste("Pedro Soto", "pedro.soto@deepsource.cl", Usuario.ADMIN, "Administrador de sistemas", null);
+    }
+
+    private void crearSiNoExiste(String nombre, String correo, String perfil, String cargo, Integer liderId) {
+        if (usuarioRepository.findByCorreo(correo).isEmpty()) {
+            usuarioRepository.save(new Usuario(null, nombre, correo, usuarioService.cifrar("horas123"), perfil, cargo, liderId));
+            System.out.println("Datos de prueba: " + nombre + " (" + perfil + ") creado con la clave horas123");
+        }
     }
 }

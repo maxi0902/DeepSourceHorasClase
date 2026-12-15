@@ -9,7 +9,7 @@ Dos microservicios en Spring Boot 4.0.6 con Java 21. Cada uno tiene su propia ba
 
 Los dos no se llaman entre sí: `ms-proyectos` solo guarda el `usuarioId`, y los nombres los pide la app (o la web) a `ms-usuarios`.
 
-Carpetas de cada uno: `controller` (endpoints), `service` (lógica), `repository` (JPA), `model` (entidades), `component` (datos de prueba) y `exception` (errores 400 y 409).
+Carpetas de cada uno: `controller` (endpoints), `service` (lógica), `repository` (JPA), `model` (entidades), `component` (datos de prueba) y `exception` (errores 400, 404 y 409; en ms-usuarios son subclases de `UsuarioException`, cada una con su código HTTP).
 
 ## ms-usuarios · `http://localhost:8081/api/v1/usuarios`
 
@@ -19,6 +19,12 @@ Carpetas de cada uno: `controller` (endpoints), `service` (lógica), `repository
 | GET | `/` | Todos los usuarios (la web los usa para asignar personas) | 200 |
 | GET | `/{id}` | Un usuario (por ejemplo, el líder en el Detalle del proyecto) | 200 · 404 |
 | GET | `/{id}/equipo` | Los usuarios cuyo líder es `{id}` (pantalla Equipo) | 200 |
+| POST | `/` | Crear cuenta: `{"nombre", "correo", "clave", "cargo"}`. Parte como `PRACTICANTE` | 201 · 409 si el correo ya existe · 400 si falta un dato |
+| PUT | `/{id}` | Editar perfil: `{"nombre", "cargo"}` | 200 · 404 · 400 |
+| PUT | `/{id}/rol` | El administrador cambia el rol: `{"perfil": "DEV"}` (DEV, LEADER, PRACTICANTE o ADMIN) | 200 · 404 · 400 si el rol no existe |
+| DELETE | `/{id}` | Borrar una cuenta | 204 · 404 |
+| POST | `/recuperar` | `{"correo"}`: crea un código de 6 números que vence en 15 minutos. Como no hay servidor de correo, lo devuelve en la respuesta | 200 `{"mensaje", "codigo"}` · 404 |
+| POST | `/restablecer` | `{"correo", "codigo", "claveNueva"}`: cambia la clave y borra el código | 204 · 400 si el código no coincide o venció |
 
 ## ms-proyectos · `http://localhost:8082/api/v1`
 
@@ -55,7 +61,7 @@ curl -X PUT http://localhost:8082/api/v1/tareas/5/tomar/1
 ## Pruebas
 
 En cada carpeta: `./mvnw test` (o `mvnw.cmd test` en Windows).
-- `ms-usuarios`: `UsuarioServiceTest` (3 pruebas).
+- `ms-usuarios`: `UsuarioServiceTest` (14 pruebas: login, registro, perfil, rol, borrar y recuperar la clave).
 - `ms-proyectos`: `TareaServiceTest`, `ProyectoServiceTest` y `RegistroServiceTest` (11 pruebas).
 
 Usan JUnit 5 y Mockito: el repositorio se simula con `@Mock`, así que no hace falta la base de datos.

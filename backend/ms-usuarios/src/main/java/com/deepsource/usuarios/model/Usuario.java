@@ -20,6 +20,12 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Usuario {
 
+    //Este es el bloque de los 4 roles que existen
+    public static final String DEV = "DEV";
+    public static final String LEADER = "LEADER";
+    public static final String PRACTICANTE = "PRACTICANTE";
+    public static final String ADMIN = "ADMIN";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -41,4 +47,18 @@ public class Usuario {
 
     @Column(name = "lider_id")
     private Integer liderId;
+
+    //Este es el bloque del código para recuperar la contraseña (tampoco se envía)
+    @JsonIgnore
+    @Column(name = "codigo_recuperacion")
+    private String codigoRecuperacion;
+
+    @JsonIgnore
+    @Column(name = "codigo_vence")
+    private Long codigoVence;
+
+    //Este es el bloque del constructor sin el código de recuperación (lo usan los datos de prueba)
+    public Usuario(Integer id, String nombre, String correo, String clave, String perfil, String cargo, Integer liderId) {
+        this(id, nombre, correo, clave, perfil, cargo, liderId, null, null);
+    }
 }

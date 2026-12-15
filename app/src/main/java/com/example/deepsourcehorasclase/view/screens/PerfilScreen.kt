@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -42,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.deepsourcehorasclase.model.Rol
 import com.example.deepsourcehorasclase.model.iniciales
 import com.example.deepsourcehorasclase.view.components.BarraInferior
 import com.example.deepsourcehorasclase.view.components.ImagenInteligente
@@ -101,7 +103,7 @@ fun PerfilScreen(
 
     Scaffold(
         topBar = { TopAppBar(title = { Text("Perfil") }) },
-        bottomBar = { BarraInferior(navController, "perfil", usuario?.perfil == "LEADER") },
+        bottomBar = { BarraInferior(navController, "perfil", usuario?.rol ?: Rol.desde(null)) },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { innerPadding ->
 
@@ -121,9 +123,20 @@ fun PerfilScreen(
                         Text(text = it.nombre, style = MaterialTheme.typography.titleLarge)
                         Text(text = it.correo, style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text(text = "${it.cargo} · ${it.perfil}", style = MaterialTheme.typography.bodyMedium,
+                        Text(text = "${it.cargo} · ${it.rol.nombre}", style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                }
+
+                //Este es el bloque del botón que abre Editar perfil
+                OutlinedButton(
+                    onClick = { navController.navigate("editar-perfil") },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                ) {
+                    Icon(Icons.Outlined.Edit, contentDescription = null)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Editar perfil")
                 }
             }
 
