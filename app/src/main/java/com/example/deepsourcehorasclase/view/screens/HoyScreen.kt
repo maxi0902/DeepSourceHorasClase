@@ -96,7 +96,7 @@ fun HoyScreen(
                 }
             })
         },
-        bottomBar = { BarraInferior(navController, "hoy", usuario.perfil == "LEADER") },
+        bottomBar = { BarraInferior(navController, "hoy", usuario.rol) },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         floatingActionButton = {
             //Este es el bloque del botón flotante Registrar horas

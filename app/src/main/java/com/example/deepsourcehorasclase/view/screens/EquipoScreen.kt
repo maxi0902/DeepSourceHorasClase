@@ -54,7 +54,7 @@ fun EquipoScreen(
 
     Scaffold(
         topBar = { TopAppBar(title = { Text("Equipo") }) },
-        bottomBar = { BarraInferior(navController, "equipo", true) }
+        bottomBar = { BarraInferior(navController, "equipo", usuario.rol) }
     ) { innerPadding ->
 
         Column(
